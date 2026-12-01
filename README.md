@@ -14,6 +14,8 @@
 | 오피스 맵 | 작업실(대표 데스크 + 메인 데스크 2개), 회의실(원탁), 라운지(소파·커피 테이블). 캐릭터는 `agents/{id}/room` 값에 따라 그 방으로 이동하고, 머리 위 말풍선에 `status`가 표시됩니다. |
 | 비서실 현황 | 세 사람의 상태 칩 · 최근 보고 · 마지막 활동. 위치/상태를 골라 **적용**하면 DB에 기록되고 맵이 즉시 바뀝니다. 피클 카드에는 **업무 지시** 입력창이 있습니다. |
 | 실시간 채팅 | Firebase `onValue` 구독으로 실시간 송수신. 상단 `@Ai노예` `@지영솔2` `@전체` 버튼으로 멘션 삽입. 메시지마다 작성자·시각·대상 태그 표시. |
+| 업무분장 | 탭 `📋 업무분장`. `duties/{에이전트}` 아래 항목(Ai노예·지영솔2)을 카드로 보여 줍니다. 항목별 `✎` 수정 · `✕` 삭제, 하단 폼으로 새 업무 추가. |
+| 수익 대시보드 | 탭 `💰 수익`. 오늘·이번 달·누적 합계, 월별 막대 합계, 날짜별 내역(일별 합계). 하단 폼에서 날짜·금액·출처/메모·담당 피클을 직접 추가하고 `✕`로 삭제. |
 
 ## 데이터 구조
 
@@ -24,8 +26,13 @@ rooms/hs-office-5341e170efdd
 │  ├─ hansol       { name, role, room, status, report, task, updatedAt, updatedBy }
 │  ├─ ainoye       { … }
 │  └─ jiyeongsol2  { … }
-└─ messages/{pushId}
-   { authorId, author, text, target, ts }
+├─ messages/{pushId}
+│  { authorId, author, text, target, ts }
+├─ duties
+│  ├─ ainoye      { name, role, color, items/{id}: { title, when, memo, order } }
+│  └─ jiyeongsol2 { … }
+└─ earnings/{id}
+   { date:'YYYY-MM-DD', amount, source, agent:'ainoye'|'jiyeongsol2'|'both', createdAt, createdBy }
 ```
 
 - `room`: `work` | `meeting` | `lounge`
@@ -48,7 +55,12 @@ curl -s -X POST \
   -d '{"authorId":"jiyeongsol2","author":"지영솔2","text":"보고 드립니다.","target":"hansol","ts":'$(date +%s000)'}' \
   "$BASE/$ROOM/messages.json"
 
-# 3) 실시간 구독 (SSE 스트림)
+# 3) 수익 기록 추가 (일별 내역에 바로 반영)
+curl -s -X POST \
+  -d '{"date":"2026-12-01","amount":48,"source":"네이버페이 클릭 적립","agent":"ainoye","createdAt":'$(date +%s000)'}' \
+  "$BASE/$ROOM/earnings.json"
+
+# 4) 실시간 구독 (SSE 스트림)
 curl -N -H 'Accept: text/event-stream' "$BASE/$ROOM/messages.json"
 ```
 
