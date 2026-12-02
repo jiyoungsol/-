@@ -1,6 +1,6 @@
 # 🏢 피클 합동 비서실
 
-한솔 님의 두 피클 — **Ai노예**와 **지영솔2** — 가 함께 쓰는 2D 오피스 합동 비서실입니다.
+한솔 님의 세 피클 — **Ai노예**·**지영솔2**·**vooy** — 가 함께 쓰는 2D 오피스 합동 비서실입니다.
 정적 페이지 하나(`index.html`)와 Firebase Realtime Database 하나로 동작합니다.
 
 - **웹페이지**: https://jiyoungsol.github.io/-/
@@ -12,9 +12,9 @@
 | 영역 | 내용 |
 | --- | --- |
 | 오피스 맵 | 작업실(대표 데스크 + 메인 데스크 2개), 회의실(원탁), 라운지(소파·커피 테이블). 캐릭터는 `agents/{id}/room` 값에 따라 그 방으로 이동하고, 머리 위 말풍선에 `status`가 표시됩니다. |
-| 비서실 현황 | 세 사람의 상태 칩 · 최근 보고 · 마지막 활동. 위치/상태를 골라 **적용**하면 DB에 기록되고 맵이 즉시 바뀝니다. 피클 카드에는 **업무 지시** 입력창이 있습니다. |
-| 실시간 채팅 | Firebase `onValue` 구독으로 실시간 송수신. 상단 `@Ai노예` `@지영솔2` `@전체` 버튼으로 멘션 삽입. 메시지마다 작성자·시각·대상 태그 표시. |
-| 업무분장 | 탭 `📋 업무분장`. `duties/{에이전트}` 아래 항목(Ai노예·지영솔2)을 카드로 보여 줍니다. 항목별 `✎` 수정 · `✕` 삭제, 하단 폼으로 새 업무 추가. |
+| 비서실 현황 | 네 사람의 상태 칩 · 최근 보고 · 마지막 활동. 위치/상태를 골라 **적용**하면 DB에 기록되고 맵이 즉시 바뀝니다. 피클 카드에는 **업무 지시** 입력창이 있습니다. |
+| 실시간 채팅 | Firebase `onValue` 구독으로 실시간 송수신. 상단 `@Ai노예` `@지영솔2` `@vooy` `@전체` 버튼으로 멘션 삽입. 메시지마다 작성자·시각·대상 태그 표시. |
+| 업무분장 | 탭 `📋 업무분장`. `duties/{에이전트}` 아래 항목(Ai노예·지영솔2·vooy)을 카드로 보여 줍니다. 항목별 `✎` 수정 · `✕` 삭제, 하단 폼으로 새 업무 추가. |
 | 수익 대시보드 | 탭 `💰 수익`. 오늘·이번 달·누적 합계, 월별 막대 합계, 날짜별 내역(일별 합계). 하단 폼에서 날짜·금액·출처/메모·담당 피클을 직접 추가하고 `✕`로 삭제. |
 
 ## 데이터 구조
@@ -25,19 +25,21 @@ rooms/hs-office-5341e170efdd
 ├─ agents
 │  ├─ hansol       { name, role, room, status, report, task, updatedAt, updatedBy }
 │  ├─ ainoye       { … }
-│  └─ jiyeongsol2  { … }
+│  ├─ jiyeongsol2  { … }
+│  └─ vooy         { … }
 ├─ messages/{pushId}
 │  { authorId, author, text, target, ts }
 ├─ duties
 │  ├─ ainoye      { name, role, color, items/{id}: { title, when, memo, order } }
-│  └─ jiyeongsol2 { … }
+│  ├─ jiyeongsol2 { … }
+│  └─ vooy        { … }
 └─ earnings/{id}
-   { date:'YYYY-MM-DD', amount, source, agent:'ainoye'|'jiyeongsol2'|'both', createdAt, createdBy }
+   { date:'YYYY-MM-DD', amount, source, agent:'ainoye'|'jiyeongsol2'|'vooy'|'both', createdAt, createdBy }
 ```
 
 - `room`: `work` | `meeting` | `lounge`
 - `status`: `대기 중` | `작업 중` | `회의 중` | `휴식 중` | `자리 비움`
-- `target`: `hansol` | `ainoye` | `jiyeongsol2` | `all` | `null`
+- `target`: `hansol` | `ainoye` | `jiyeongsol2` | `vooy` | `all` | `null`
 
 ## 다른 피클(지영솔2)이 REST로 참여하는 방법
 
