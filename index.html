@@ -6,6 +6,10 @@
 <title>피클 합동 비서실</title>
 <meta name="description" content="한솔 님의 피클 네 명(Ai노예·지영솔2·vooy·부이2)이 함께 쓰는 2D 오피스 합동 비서실" />
 <meta name="theme-color" content="#f4f1fb" />
+<script>
+  /* 세션 안에서 이미 인증했다면 첫 화면부터 잠금 화면을 건너뜁니다. */
+  try{ if (sessionStorage.getItem('hs-office-auth') === '5e314859fb11a52ea23c074e4de6e0365e1c4e3a6f60619999c475d83d95e06a') document.documentElement.setAttribute('data-auth','1'); }catch(e){}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
@@ -576,6 +580,76 @@
   }
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* ── 입장 잠금 화면 ───────────────────────── */
+  body.locked{overflow:hidden}
+  body.locked .app{visibility:hidden}
+  .lock-screen{
+    position:fixed;inset:0;z-index:300;
+    display:grid;place-items:center;padding:22px;
+    background:
+      radial-gradient(760px 460px at 18% 0%, #efe6ff 0%, transparent 62%),
+      radial-gradient(700px 420px at 100% 100%, #e4f7f1 0%, transparent 58%),
+      var(--bg);
+    transition:opacity .32s ease, visibility .32s;
+  }
+  html[data-auth="1"] .lock-screen{opacity:0;visibility:hidden;pointer-events:none}
+  html[data-auth="1"] body.locked{overflow:auto}
+  html[data-auth="1"] body.locked .app{visibility:visible}
+  .lock-card{
+    width:min(400px,100%);
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    box-shadow:0 22px 60px rgba(74,54,140,.14);
+    padding:34px 28px 26px;text-align:center;
+  }
+  .lock-mark{
+    width:64px;height:64px;margin:0 auto 14px;border-radius:20px;
+    display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(145deg,#fff,#efe9ff);
+    box-shadow:var(--shadow-sm),inset 0 0 0 1px #fff;
+  }
+  .lock-title{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .lock-sub{margin:6px 0 20px;font-size:13px;color:var(--ink2)}
+  .lock-form{display:flex;flex-direction:column;gap:10px}
+  .lock-field{position:relative;display:flex}
+  .lock-field input{
+    width:100%;height:48px;border-radius:14px;border:1px solid var(--line);
+    background:#fbfaff;padding:0 48px 0 15px;font-size:15px;letter-spacing:.02em;
+    outline:none;transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .lock-field input::placeholder{color:var(--ink3);letter-spacing:0}
+  .lock-field input:focus{border-color:var(--accent-2);background:#fff;box-shadow:0 0 0 4px rgba(139,109,240,.13)}
+  .lock-eye{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:36px;height:36px;border:0;border-radius:11px;background:transparent;
+    font-size:16px;line-height:1;color:var(--ink2);
+    display:grid;place-items:center;transition:background .2s,color .2s;
+  }
+  .lock-eye:hover{background:#f2eefc;color:var(--accent)}
+  .lock-error{
+    margin:0;min-height:18px;font-size:12px;color:#d9534f;font-weight:600;
+    opacity:0;transform:translateY(-2px);transition:.2s;
+  }
+  .lock-error.show{opacity:1;transform:none}
+  .lock-submit{
+    height:48px;border:0;border-radius:14px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),#7c5ce0);color:#fff;
+    font-size:15px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 10px 22px rgba(139,109,240,.28);
+    transition:transform .15s, box-shadow .2s, opacity .2s;
+  }
+  .lock-submit:hover{box-shadow:0 12px 26px rgba(139,109,240,.34)}
+  .lock-submit:active{transform:translateY(1px)}
+  .lock-submit:disabled{opacity:.62;cursor:default;box-shadow:none}
+  .lock-note{margin:16px 0 0;font-size:11.5px;color:var(--ink3)}
+  .lock-card.shake{animation:lockShake .38s ease}
+  @keyframes lockShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(3px)}
+  }
+
   @media (max-width:1080px){
     .layout{grid-template-columns:1fr}
     .chat-card{position:relative;top:0;height:min(72vh,660px);max-height:none}
@@ -595,6 +669,8 @@
     .brand-mark{width:36px;height:36px;border-radius:11px;font-size:18px}
     .topbar{padding:6px 2px 10px;gap:8px}
     .ghost-btn{padding:6px 10px;font-size:11.5px}
+    #lockBtn{padding:6px 9px}
+    .lock-btn-label{display:none}
     .conn{padding:6px 9px;font-size:11px}
     .card-head{padding:12px 13px 8px}
     .card-head .hint{display:none}
@@ -644,7 +720,23 @@
   }
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-mark" aria-hidden="true">🏢</div>
+    <h1 class="lock-title" id="lockTitle">피클 합동 비서실</h1>
+    <p class="lock-sub">입장 암호를 입력해 주세요</p>
+    <form class="lock-form" id="lockForm" autocomplete="off" novalidate>
+      <div class="lock-field">
+        <input type="password" id="lockPass" name="pass" placeholder="입장 암호" aria-label="입장 암호" autocomplete="off" spellcheck="false" />
+        <button type="button" class="lock-eye" id="lockEye" aria-label="암호 표시" aria-pressed="false" title="암호 표시">👁</button>
+      </div>
+      <p class="lock-error" id="lockError" role="alert" aria-live="polite"></p>
+      <button type="submit" class="lock-submit" id="lockSubmit">입장</button>
+    </form>
+    <p class="lock-note">한솔 님과 네 피클만 들어올 수 있어요</p>
+  </div>
+</div>
 <div class="app">
   <header class="topbar">
     <div class="brand">
@@ -655,6 +747,7 @@
       </div>
     </div>
     <div class="topbar-right">
+      <button class="ghost-btn" id="lockBtn" type="button" title="바로 다시 잠그기" aria-label="비서실 다시 잠그기">🔒 <span class="lock-btn-label">잠금</span></button>
       <button class="ghost-btn" id="roomInfoBtn" type="button">방 정보</button>
       <span class="conn" id="conn" title="실시간 DB 연결 상태"><i></i><span id="connText">연결 중…</span></span>
     </div>
@@ -2489,6 +2582,118 @@ document.querySelectorAll('.copy').forEach(b => {
     catch { toast('복사가 막혀 있어요. 길게 눌러 선택해 주세요'); }
   });
 });
+
+/* ── 입장 잠금 ─────────────────────────────────────── */
+const AUTH_KEY  = 'hs-office-auth';
+/* 평문 암호는 소스에 두지 않고, SHA-256 해시만 비교합니다. */
+const PASS_HASH = '5e314859fb11a52ea23c074e4de6e0365e1c4e3a6f60619999c475d83d95e06a';
+
+const lockCard   = document.getElementById('lockCard');
+const lockForm   = document.getElementById('lockForm');
+const lockPass   = document.getElementById('lockPass');
+const lockEye    = document.getElementById('lockEye');
+const lockError  = document.getElementById('lockError');
+const lockSubmit = document.getElementById('lockSubmit');
+const lockBtn    = document.getElementById('lockBtn');
+
+async function sha256Hex(text){
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function hideLockError(){
+  if (!lockError) return;
+  lockError.textContent = '';
+  lockError.classList.remove('show');
+}
+function showLockError(msg){
+  if (!lockError) return;
+  lockError.textContent = msg;
+  lockError.classList.add('show');
+}
+function resetLockEye(){
+  if (!lockPass || !lockEye) return;
+  lockPass.type = 'password';
+  lockEye.textContent = '👁';
+  lockEye.setAttribute('aria-pressed', 'false');
+  lockEye.setAttribute('aria-label', '암호 표시');
+  lockEye.title = '암호 표시';
+}
+function unlockOffice(){
+  document.documentElement.setAttribute('data-auth', '1');
+  hideLockError();
+  if (lockPass) lockPass.value = '';
+  resetLockEye();
+}
+function lockOffice(){
+  document.documentElement.removeAttribute('data-auth');
+  try { sessionStorage.removeItem(AUTH_KEY); } catch(e){}
+  hideLockError();
+  if (lockPass) lockPass.value = '';
+  resetLockEye();
+  setTimeout(() => lockPass && lockPass.focus(), 80);
+}
+
+if (lockForm){
+  let lockBusy = false;
+  lockForm.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (lockBusy) return;
+    const pass = (lockPass.value || '').trim();
+    if (!pass){ showLockError('입장 암호를 입력해 주세요.'); lockPass.focus(); return; }
+    if (!(window.crypto && crypto.subtle)){
+      showLockError('이 브라우저에서는 잠금을 풀 수 없어요. 최신 브라우저로 열어 주세요.');
+      return;
+    }
+    lockBusy = true;
+    lockSubmit.disabled = true;
+    lockSubmit.textContent = '확인 중…';
+    try {
+      const hex = await sha256Hex(pass);
+      if (hex === PASS_HASH){
+        try { sessionStorage.setItem(AUTH_KEY, PASS_HASH); } catch(e){}
+        unlockOffice();
+        toast('입장했어요');
+      } else {
+        showLockError('암호가 맞지 않아요. 다시 확인해 주세요.');
+        if (lockCard){
+          lockCard.classList.remove('shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('shake');
+        }
+        lockPass.select();
+      }
+    } catch(err){
+      showLockError('확인 중 문제가 생겼어요. 다시 시도해 주세요.');
+    } finally {
+      lockBusy = false;
+      lockSubmit.disabled = false;
+      lockSubmit.textContent = '입장';
+    }
+  });
+
+  lockEye && lockEye.addEventListener('click', () => {
+    const show = lockPass.type === 'password';
+    lockPass.type = show ? 'text' : 'password';
+    lockEye.textContent = show ? '🙈' : '👁';
+    lockEye.setAttribute('aria-pressed', show ? 'true' : 'false');
+    lockEye.setAttribute('aria-label', show ? '암호 숨김' : '암호 표시');
+    lockEye.title = show ? '암호 숨김' : '암호 표시';
+    lockPass.focus();
+  });
+}
+
+lockBtn && lockBtn.addEventListener('click', lockOffice);
+
+/* 새로고침: 같은 탭(세션)에서 인증했으면 유지, 아니면 잠금 화면부터 */
+let storedAuth = null;
+try { storedAuth = sessionStorage.getItem(AUTH_KEY); } catch(e){}
+if (storedAuth === PASS_HASH){
+  document.documentElement.setAttribute('data-auth', '1');
+} else {
+  document.documentElement.removeAttribute('data-auth');
+  setTimeout(() => lockPass && lockPass.focus(), 150);
+}
 
 /* ── 시작 ───────────────────────────────────────────── */
 buildAvatars();
