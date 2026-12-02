@@ -186,7 +186,7 @@
   /* ── agent status cards ───────────────────── */
   .status-card{padding-bottom:6px}
   .agents{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;padding:0 12px 14px;
   }
   .agent-card{
@@ -378,7 +378,7 @@
   .glance-arrow{margin-left:auto;color:var(--ink3);font-size:17px;font-weight:700;flex:0 0 auto}
 
   /* ── duties ───────────────────────────────── */
-  .duties{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;padding:0 12px 14px;align-items:start}
+  .duties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 12px 14px;align-items:start}
   .duty-card{
     border:1px solid var(--line);border-radius:18px;overflow:hidden;
     background:linear-gradient(180deg,#fff,#fdfcff);display:flex;flex-direction:column;min-width:0;
@@ -518,6 +518,13 @@
   @media (max-width:1080px){
     .layout{grid-template-columns:1fr}
     .chat-card{position:relative;top:0;height:min(72vh,660px);max-height:none}
+  }
+  @media (max-width:900px){
+    .duties{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:700px){
+    .duties{grid-template-columns:minmax(0,1fr)}
+    .agents{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:560px){
     .app{padding:10px 10px 28px}
@@ -946,7 +953,7 @@
               </div>
               <ul class="duty-list" id="dutyList-vooy"></ul>
               <form class="duty-form" data-agent="vooy">
-                <input type="text" name="title" placeholder="새 업무 (역할이 정해지면 추가)" aria-label="vooy 새 업무" />
+                <input type="text" name="title" placeholder="새 업무 (vooy에게 맡길 일)" aria-label="vooy 새 업무" />
                 <div class="row">
                   <input type="text" name="when" placeholder="시간" aria-label="시간" />
                   <input type="text" name="memo" placeholder="메모" aria-label="메모" />
