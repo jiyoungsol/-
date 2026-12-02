@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>피클 합동 비서실</title>
+<meta name="description" content="한솔 님의 피클 네 명(Ai노예·지영솔2·vooy·부이2)이 함께 쓰는 2D 오피스 합동 비서실" />
+<meta name="theme-color" content="#f4f1fb" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#f4f1fb;
+    --bg-2:#fbfaff;
+    --card:#ffffff;
+    --ink:#252236;
+    --ink2:#6a6684;
+    --ink3:#9c98b4;
+    --line:#eae5f8;
+    --line-2:#f2eefc;
+    --accent:#8b6df0;
+    --accent-2:#a78bfa;
+    --lilac:#a78bfa;
+    --mint:#3ec9ab;
+    --navy:#39476b;
+    --amber:#f0a03a;
+    --green:#57c08a;
+    --gray:#98a0bb;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(74,54,140,.07);
+    --shadow-sm:0 4px 14px rgba(74,54,140,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #efe6ff 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #e4f7f1 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+  }
+  button,select,textarea,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  ::selection{background:#ded3ff}
+
+  .app{max-width:1420px;margin:0 auto;padding:14px 16px 40px}
+
+  /* ── header ───────────────────────────────── */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 4px 14px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{
+    width:44px;height:44px;border-radius:14px;flex:0 0 auto;
+    display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(145deg,#fff,#efe9ff);
+    box-shadow:var(--shadow-sm),inset 0 0 0 1px #fff;
+  }
+  .brand h1{margin:0;font-size:19px;letter-spacing:-.02em;font-weight:800}
+  .brand p{margin:1px 0 0;font-size:12px;color:var(--ink2)}
+  .topbar-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .conn{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;color:var(--ink2);
+    padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .conn i{width:7px;height:7px;border-radius:50%;background:var(--gray);display:block;transition:background .3s}
+  .conn.on i{background:var(--green);box-shadow:0 0 0 3px rgba(87,192,138,.18)}
+  .conn.off i{background:#e2725b;box-shadow:0 0 0 3px rgba(226,114,91,.15)}
+  .ghost-btn{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px;font-size:12.5px;color:var(--ink2);
+    transition:.2s;
+  }
+  .ghost-btn:hover{border-color:#d8cdf7;color:var(--accent);background:#fbf9ff}
+
+  .banner{
+    display:none;margin:0 0 12px;padding:11px 14px;border-radius:14px;
+    background:#fff4ef;border:1px solid #ffd9c9;color:#a4472a;font-size:13px;
+  }
+  .banner.show{display:block}
+  .banner b{font-weight:700}
+
+  /* ── layout ───────────────────────────────── */
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(340px,400px);
+    gap:16px;
+    align-items:start;
+  }
+  .col-left{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px 10px;
+  }
+  .card-head h2{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+  .hint{font-size:11.5px;color:var(--ink3);font-weight:500}
+
+  /* ── map ──────────────────────────────────── */
+  .map-card{padding:0 10px 10px;overflow:hidden}
+  .map-wrap{
+    position:relative;width:100%;border-radius:16px;overflow:hidden;
+    background:#fbfaff;
+    box-shadow:inset 0 0 0 1px var(--line-2);
+    --w:1000;
+    touch-action:pan-y;
+  }
+  .map{display:block;width:100%;height:auto}
+  .zone-label{font-family:inherit}
+
+  .avatars{position:absolute;inset:0;pointer-events:none}
+  .avatar{
+    position:absolute;
+    width:clamp(34px, calc(var(--w) * 0.062px), 62px);
+    transform:translate(-50%,-100%);
+    transition:left .95s cubic-bezier(.34,1.28,.5,1), top .95s cubic-bezier(.34,1.28,.5,1);
+    pointer-events:auto;
+    cursor:pointer;
+    z-index:3;
+  }
+  .avatar.lifted{z-index:6}
+  .avatar .char{display:block;width:100%;height:auto;animation:bob 3.4s ease-in-out infinite;transform-origin:50% 100%}
+  .avatar:nth-child(2) .char{animation-delay:-1.1s}
+  .avatar:nth-child(3) .char{animation-delay:-2.2s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+  .avatar.walking .char{animation:walk .5s ease-in-out infinite}
+  @keyframes walk{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6%) rotate(2deg)}}
+
+  .bubble{
+    position:absolute;bottom:calc(100% + 2px);left:50%;
+    transform:translateX(-50%) translateY(4px) scale(.86);
+    opacity:0;transform-origin:50% 100%;
+    transition:opacity .22s, transform .22s cubic-bezier(.34,1.4,.5,1);
+    background:#fff;border:1.5px solid var(--line);
+    color:var(--ink);border-radius:11px;
+    padding:3px 8px;font-size:clamp(9px,calc(var(--w) * 0.0122px),12px);
+    font-weight:700;white-space:nowrap;letter-spacing:-.01em;
+    box-shadow:0 6px 14px rgba(74,54,140,.14);
+    pointer-events:none;
+  }
+  .bubble::after{
+    content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;
+    background:#fff;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);
+    transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0;
+  }
+  .avatar .bubble.on{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+  .bubble.s-work{background:#fffaf0;border-color:#f6dcae;color:#9a6212}
+  .bubble.s-work::after{background:#fffaf0;border-color:#f6dcae}
+  .bubble.s-meet{background:#f6f2ff;border-color:#ddd1fb;color:#5a3fc4}
+  .bubble.s-meet::after{background:#f6f2ff;border-color:#ddd1fb}
+  .bubble.s-wait{background:#f7f9ff;border-color:#d8e2f6;color:#4c6a9c}
+  .bubble.s-wait::after{background:#f7f9ff;border-color:#d8e2f6}
+  .bubble.s-rest{background:#f1fbf6;border-color:#c4ecd8;color:#2c7a55}
+  .bubble.s-rest::after{background:#f1fbf6;border-color:#c4ecd8}
+  .bubble.s-away{background:#f8f7fb;border-color:#e4e0ef;color:#77738c}
+  .bubble.s-away::after{background:#f8f7fb;border-color:#e4e0ef}
+
+  .tag{
+    position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
+    font-size:clamp(8px,calc(var(--w) * 0.0105px),11px);
+    font-weight:800;color:#4c4768;letter-spacing:-.01em;
+    background:rgba(255,255,255,.94);
+    border:1px solid var(--line);
+    padding:0.5px 5px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 2px 6px rgba(74,54,140,.08);
+  }
+  .tag.leader{color:#fff;background:var(--navy);border-color:var(--navy)}
+  .tag.lilac{color:#503bb0;background:#f1ecff;border-color:#ded3ff}
+  .tag.mint{color:#1f7a63;background:#eafaf5;border-color:#c6f0e3}
+  .tag.rose{color:#a8395c;background:#fdeef3;border-color:#f8d7e2}
+  .tag.sky{color:#1f6fa8;background:#eef8ff;border-color:#cfe6f8}
+  .avatar.focus .char{filter:drop-shadow(0 0 10px rgba(139,109,240,.55))}
+
+  /* ── agent status cards ───────────────────── */
+  .status-card{padding-bottom:6px}
+  .agents{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;padding:0 12px 14px;
+  }
+  .agent-card{
+    position:relative;border:1px solid var(--line);border-radius:16px;
+    padding:12px 12px 11px;background:linear-gradient(180deg,#fff,#fdfcff);
+    transition:box-shadow .25s, border-color .25s, transform .25s;
+    overflow:hidden;
+  }
+  .agent-card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#ccc);
+    opacity:.85;
+  }
+  .agent-card.flash{border-color:#cbb8ff;box-shadow:0 0 0 3px rgba(167,139,250,.18)}
+  .agent-top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+  .agent-name{font-weight:800;font-size:14px;letter-spacing:-.01em}
+  .role{
+    font-size:10.5px;font-weight:700;color:var(--ink3);
+    border:1px solid var(--line);border-radius:999px;padding:1px 6px;
+  }
+  .chip{
+    margin-left:auto;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;
+    white-space:nowrap;border:1px solid transparent;
+  }
+  .chip.s-work{background:#fff6e6;color:#9a6212;border-color:#f6dcae}
+  .chip.s-meet{background:#f3eeff;color:#5a3fc4;border-color:#ddd1fb}
+  .chip.s-wait{background:#eef4ff;color:#4c6a9c;border-color:#d8e2f6}
+  .chip.s-rest{background:#eefbf4;color:#2c7a55;border-color:#c4ecd8}
+  .chip.s-away{background:#f6f5fa;color:#77738c;border-color:#e4e0ef}
+  .report{
+    margin:0 0 8px;font-size:12.5px;color:var(--ink2);line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    min-height:2.9em;
+  }
+  .meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink3);margin-bottom:9px}
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--ink3)}
+  .ctl-row{display:flex;gap:6px;margin-bottom:6px}
+  .ctl-row select{
+    flex:1;min-width:0;background:#fbfaff;border:1px solid var(--line);border-radius:10px;
+    padding:6px 6px;font-size:12px;color:var(--ink2);appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c98b4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;padding-right:20px;
+  }
+  .mini-btn{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;
+    font-size:12px;font-weight:700;color:var(--ink2);transition:.18s;white-space:nowrap;
+  }
+  .mini-btn:hover{border-color:#cdbcfb;color:var(--accent);background:#faf7ff}
+  .mini-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mini-btn.primary:hover{background:#7b5ce8;color:#fff}
+  .task-row{display:flex;gap:6px}
+  .task-row input{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:6px 9px;
+    font-size:12px;background:#fbfaff;
+  }
+  .task-row input::placeholder{color:#b6b2c9}
+  .task-row input:focus,select:focus,textarea:focus{outline:none;border-color:#c7b6fb;box-shadow:0 0 0 3px rgba(167,139,250,.16)}
+
+  /* ── chat ─────────────────────────────────── */
+  .chat-card{
+    display:flex;flex-direction:column;
+    position:sticky;top:14px;
+    height:calc(100vh - 110px);
+    min-height:460px;
+    max-height:900px;
+    overflow:hidden;
+  }
+  .chat-head{padding:13px 16px 9px;border-bottom:1px solid var(--line-2)}
+  .messages{
+    flex:1;overflow-y:auto;overscroll-behavior:contain;
+    padding:12px 14px 6px;display:flex;flex-direction:column;gap:9px;
+    scroll-behavior:smooth;
+  }
+  .messages::-webkit-scrollbar{width:8px}
+  .messages::-webkit-scrollbar-thumb{background:#e3dcf6;border-radius:8px;border:2px solid #fff}
+
+  .day{display:flex;align-items:center;gap:10px;margin:6px 2px;color:var(--ink3);font-size:11px;font-weight:600}
+  .day::before,.day::after{content:"";height:1px;flex:1;background:var(--line-2)}
+
+  .msg{display:flex;gap:8px;max-width:100%;animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .msg .pic{
+    width:28px;height:28px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+    font-size:13px;font-weight:800;color:#fff;margin-top:2px;box-shadow:var(--shadow-sm);
+  }
+  .msg .body{min-width:0;max-width:calc(100% - 40px)}
+  .msg .head{display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap}
+  .msg .who{font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .msg .time{font-size:10.5px;color:var(--ink3);font-weight:600}
+  .target{
+    font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;
+    background:#f1ecff;color:#5f43c9;border:1px solid #e0d5fd;
+  }
+  .target.all{background:#eafaf5;color:#1f7a63;border-color:#c6f0e3}
+  .bubble-text{
+    background:#f7f5fe;border:1px solid var(--line-2);
+    padding:8px 12px;border-radius:4px 14px 14px 14px;
+    font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;
+    color:var(--ink);
+  }
+  .msg.me{flex-direction:row-reverse}
+  .msg.me .body{display:flex;flex-direction:column;align-items:flex-end}
+  .msg.me .head{flex-direction:row-reverse}
+  .msg.me .bubble-text{
+    background:linear-gradient(145deg,#8b6df0,#a78bfa);
+    border-color:transparent;color:#fff;border-radius:14px 4px 14px 14px;
+    box-shadow:0 6px 16px rgba(139,109,240,.24);
+  }
+  .msg.me .target{background:#fff;border-color:#fff;color:#5f43c9}
+  .msg.me .pic{background:var(--navy)}
+  .msg.sys{justify-content:center}
+  .msg.sys .bubble-text{
+    background:#f8f7fc;border:1px dashed var(--line);color:var(--ink3);
+    font-size:11.5px;border-radius:12px;
+  }
+  .msg.grouped .head{display:none}
+  .msg.grouped .pic{visibility:hidden;height:0;margin:0}
+
+  .empty{
+    margin:auto;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.7;padding:20px;
+  }
+  .empty .big{font-size:30px;display:block;margin-bottom:6px}
+
+  .composer{border-top:1px solid var(--line-2);padding:9px 12px 11px;background:#fff}
+  .mentions{display:flex;gap:5px;margin-bottom:7px;flex-wrap:wrap}
+  .mention{
+    border:1px solid var(--line);background:#fbfaff;border-radius:999px;
+    padding:3.5px 9px;font-size:11.5px;font-weight:700;color:#6b6488;transition:.16s;
+  }
+  .mention:hover{border-color:#cdbcfb;background:#f7f2ff;color:var(--accent)}
+  .mention[data-id="ainoye"]{color:#5f43c9;border-color:#e2d8fd;background:#f8f4ff}
+  .mention[data-id="jiyeongsol2"]{color:#1f7a63;border-color:#c9f0e4;background:#f3fcf9}
+  .mention[data-id="vooy"]{color:#a8395c;border-color:#f8d7e2;background:#fdf2f6}
+  .mention[data-id="vooy2"]{color:#1f6fa8;border-color:#cfe6f8;background:#f2f9ff}
+  .mention[data-id="all"]{color:#8a6b3f;border-color:#f0e0c4;background:#fffbf2}
+  .composer-row{display:flex;align-items:flex-end;gap:7px}
+  .who-select{
+    border:1px solid var(--line);border-radius:11px;background:#fbfaff;
+    font-size:12px;padding:8px 6px;max-width:92px;appearance:none;color:var(--ink2);font-weight:700;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c98b4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 5px center;padding-right:16px;
+  }
+  #msgInput{
+    flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:14px;
+    padding:9px 12px;font-size:13.5px;line-height:1.45;max-height:120px;
+    background:#fbfaff;transition:.16s;
+  }
+  .send-btn{
+    flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:none;
+    background:linear-gradient(145deg,#8b6df0,#a78bfa);color:#fff;font-size:17px;
+    display:grid;place-items:center;box-shadow:0 6px 16px rgba(139,109,240,.35);
+    transition:.18s;
+  }
+  .send-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(139,109,240,.42)}
+  .send-btn:active{transform:scale(.96)}
+  .send-btn[disabled]{opacity:.5;box-shadow:none;cursor:default}
+  .composer-note{font-size:10.5px;color:var(--ink3);margin:6px 2px 0;text-align:right}
+
+  /* ── tabs / panels ────────────────────────── */
+  .tabs{
+    display:flex;gap:5px;padding:5px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;box-shadow:var(--shadow-sm);overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:none;background:transparent;border-radius:12px;padding:9px 14px;
+    font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap;transition:.18s;
+  }
+  .tab:hover{background:#faf8ff;color:var(--accent)}
+  .tab.on{background:linear-gradient(145deg,#8b6df0,#a78bfa);color:#fff;box-shadow:0 6px 16px rgba(139,109,240,.26)}
+  .tab .n{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#f1ecff;color:#5f43c9}
+  .tab.on .n{background:#fff;color:#5f43c9}
+
+  .panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .panel[hidden]{display:none}
+
+  /* ── glance strip ─────────────────────────── */
+  .glance{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .glance-btn{
+    display:flex;align-items:center;gap:10px;text-align:left;min-width:0;
+    border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 13px;
+    box-shadow:var(--shadow-sm);transition:.18s;
+  }
+  .glance-btn:hover{border-color:#d8cdf7;background:#fbf9ff;transform:translateY(-1px)}
+  .glance-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+  .glance-txt{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+  .glance-txt b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .glance-txt small{font-size:11.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .glance-arrow{margin-left:auto;color:var(--ink3);font-size:17px;font-weight:700;flex:0 0 auto}
+
+  /* ── duties ───────────────────────────────── */
+  .duties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px 14px;align-items:start}
+  .duty-card{
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,#fff,#fdfcff);display:flex;flex-direction:column;min-width:0;
+  }
+  .duty-head{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line-2)}
+  .duty-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(139,109,240,.10)}
+  .duty-name{font-weight:800;font-size:14px;letter-spacing:-.01em}
+  .duty-role{font-size:10.5px;font-weight:800;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+  .duty-count{margin-left:auto;font-size:11px;color:var(--ink3);font-weight:800}
+  .duty-list{list-style:none;margin:0;padding:7px 8px 2px;display:flex;flex-direction:column;gap:1px;flex:1}
+  .duty-item{display:flex;align-items:flex-start;gap:8px;padding:7px 7px;border-radius:11px;transition:background .16s}
+  .duty-item:hover{background:#faf8ff}
+  .duty-item.editing{background:#faf8ff;display:block}
+  .duty-when{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:#5f43c9;background:#f4f0ff;
+    border:1px solid #e5dcfd;border-radius:8px;padding:2px 6px;margin-top:1px;white-space:nowrap;
+  }
+  .duty-body{flex:1;min-width:0}
+  .duty-title{font-size:13px;font-weight:700;line-height:1.4;word-break:break-word}
+  .duty-memo{font-size:11.5px;color:var(--ink3);line-height:1.4;margin-top:1px;word-break:break-word}
+  .duty-act{display:flex;gap:1px;flex:0 0 auto;opacity:.5;transition:opacity .16s}
+  .duty-item:hover .duty-act,.duty-item:focus-within .duty-act{opacity:1}
+  .duty-empty{padding:14px 8px;font-size:12px;color:var(--ink3);text-align:center;list-style:none}
+  .duty-edit{display:grid;gap:5px;width:100%}
+  .duty-edit input{border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:12.5px;background:#fff;width:100%}
+  .duty-edit .row{display:flex;gap:5px;justify-content:flex-end}
+  .duty-form{display:grid;gap:6px;padding:9px 12px 12px;border-top:1px dashed var(--line-2);margin-top:4px}
+  .duty-form input{
+    border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;
+    background:#fbfaff;min-width:0;width:100%;
+  }
+  .duty-form .row{display:flex;gap:6px}
+  .duty-form .row input:first-child{flex:0 0 40%}
+  .duty-form input::placeholder{color:#b6b2c9}
+
+  /* ── earnings ─────────────────────────────── */
+  .money-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;padding:0 12px 12px}
+  .agent-split{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+  .sp-chip{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    background:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;color:var(--ink2);
+    transition:.16s;
+  }
+  .sp-chip .d{width:7px;height:7px;border-radius:50%;display:block;flex:0 0 auto}
+  .sp-chip b{font-weight:800;font-size:11.5px}
+  .sp-chip span{font-size:10.5px;color:var(--ink3);font-weight:700;white-space:nowrap}
+  .sp-chip:hover{border-color:#d8cdf7;background:#fbf9ff}
+  .sp-chip.on{color:#fff;border-color:transparent;background:linear-gradient(145deg,#8b6df0,#a78bfa);box-shadow:0 5px 14px rgba(139,109,240,.25)}
+  .sp-chip.on span{color:rgba(255,255,255,.88)}
+  .sp-chip.on .d{background:#fff !important}
+  .money-tile{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:linear-gradient(180deg,#fff,#fbf9ff)}
+  .money-tile .lab{font-size:11px;font-weight:700;color:var(--ink3)}
+  .money-tile .val{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:1px;line-height:1.25;word-break:break-all}
+  .money-tile .sub{font-size:11px;color:var(--ink3);margin-top:2px;font-weight:600}
+  .money-tile.hl{background:linear-gradient(150deg,#f5f1ff,#fff);border-color:#e2d8fd}
+  .money-tile.hl .val{color:#5f43c9}
+  .sub-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 16px 6px;font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.01em;
+  }
+  .sub-head .hint{font-size:11px;color:var(--ink3);font-weight:500}
+  .months{display:flex;flex-direction:column;gap:6px;padding:0 16px 12px}
+  .month-row{display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:9px;font-size:11.5px}
+  .month-lab{font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .month-bar{height:8px;border-radius:99px;background:#f1ecff;overflow:hidden}
+  .month-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a78bfa,#8b6df0);min-width:6px}
+  .month-amt{font-weight:800;color:var(--ink);white-space:nowrap}
+  .days{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px;max-height:430px;overflow-y:auto;overscroll-behavior:contain}
+  .days::-webkit-scrollbar{width:8px}
+  .days::-webkit-scrollbar-thumb{background:#e3dcf6;border-radius:8px;border:2px solid #fff}
+  .daygroup{border:1px solid var(--line-2);border-radius:14px;background:#fdfcff;overflow:hidden}
+  .daygroup-head{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#faf8ff;border-bottom:1px solid var(--line-2)}
+  .daygroup-head .d{font-size:12px;font-weight:800}
+  .daygroup-head .sum{margin-left:auto;font-size:12.5px;font-weight:800;color:#2c7a55;white-space:nowrap}
+  .today-chip{font-size:10px;font-weight:800;color:#5f43c9;background:#f1ecff;border:1px solid #e5dcfd;border-radius:999px;padding:1px 6px}
+  .erow{display:flex;align-items:center;gap:7px;padding:7px 10px;font-size:12.5px}
+  .erow + .erow{border-top:1px dashed var(--line-2)}
+  .erow .src{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .erow .who{flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid transparent}
+  .erow .amt{flex:0 0 auto;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .empty-mini{padding:16px 12px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.6}
+  .money-form{
+    display:grid;grid-template-columns:128px 104px minmax(0,1fr) 104px auto;gap:7px;
+    padding:11px 12px 12px;border-top:1px solid var(--line-2);background:#fcfbff;
+    border-radius:0 0 var(--radius) var(--radius);
+  }
+  .money-form input,.money-form select{
+    border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;
+    background:#fff;min-width:0;width:100%;color:var(--ink);
+  }
+  .money-form input::placeholder{color:#b6b2c9}
+  .money-form select{
+    appearance:none;padding-right:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c98b4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;
+  }
+  .icon-btn{
+    border:none;background:transparent;color:var(--ink3);font-size:12px;line-height:1;
+    padding:4px 5px;border-radius:8px;transition:.15s;
+  }
+  .icon-btn:hover{background:#f1ecff;color:var(--accent)}
+  .icon-btn.del:hover{background:#fff1ee;color:#d9614a}
+
+  /* ── worklogs (업무 일지) ─────────────────── */
+  .wl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 12px 10px}
+  .wl-bar select,.wl-bar input{
+    border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:12px;
+    background:#fbfaff;color:var(--ink2);font-weight:600;min-width:0;
+  }
+  .wl-bar select{
+    appearance:none;padding-right:22px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c98b4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;
+  }
+  .wl-bar input{flex:1 1 140px}
+  .wl-bar input::placeholder{color:#b6b2c9}
+  .wl-list{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
+  .wlrow{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:10px 11px;border:1px solid var(--line-2);border-radius:14px;
+    background:#fdfcff;transition:border-color .16s,background .16s;
+  }
+  .wlrow:hover{border-color:#e2d8fd;background:#fdfbff}
+  .wl-main{flex:1;min-width:0}
+  .wl-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:3px}
+  .wl-who{font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .wl-cat{
+    font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;white-space:nowrap;
+    background:#f6f4fb;border:1px solid var(--line);color:var(--ink2);
+  }
+  .wl-status{font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .wl-status.done{background:#eefbf4;color:#2c7a55;border-color:#c4ecd8}
+  .wl-status.doing{background:#fff6e6;color:#9a6212;border-color:#f6dcae}
+  .wl-status.wait{background:#eef4ff;color:#4c6a9c;border-color:#d8e2f6}
+  .wl-title{font-size:13px;font-weight:700;line-height:1.42;word-break:break-word}
+  .wl-detail{font-size:11.5px;color:var(--ink2);line-height:1.45;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+  .wl-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+  .wl-time{font-size:10.5px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wl-act{display:flex;gap:2px;align-items:center;opacity:.55;transition:opacity .16s}
+  .wlrow:hover .wl-act,.wlrow:focus-within .wl-act{opacity:1}
+  .wl-done-btn{
+    border:1px solid #c4ecd8;background:#f2fcf7;color:#2c7a55;border-radius:999px;
+    font-size:10.5px;font-weight:800;padding:3px 8px;white-space:nowrap;transition:.15s;
+  }
+  .wl-done-btn:hover{background:#e3f9ee;border-color:#a7e2c4}
+  .wl-form{
+    display:grid;grid-template-columns:106px 120px minmax(0,1fr) 96px auto;gap:7px;
+    padding:11px 12px 12px;border-top:1px solid var(--line-2);background:#fcfbff;
+    border-radius:0 0 var(--radius) var(--radius);
+  }
+  .wl-form input,.wl-form select{
+    border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;
+    background:#fff;min-width:0;width:100%;color:var(--ink);
+  }
+  .wl-form select{
+    appearance:none;padding-right:20px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c98b4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;
+  }
+  .wl-form input::placeholder{color:#b6b2c9}
+  .wl-form #wlDetail{grid-column:1 / -1}
+
+  /* ── dialog / toast ───────────────────────── */
+  dialog#roomDialog{
+    border:none;border-radius:20px;padding:0;max-width:min(560px,calc(100vw - 24px));
+    width:100%;box-shadow:0 30px 80px rgba(40,25,90,.28);
+    background:#fff;color:var(--ink);
+  }
+  dialog#roomDialog::backdrop{background:rgba(38,28,70,.35);backdrop-filter:blur(2px)}
+  .dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
+  .dlg-head h3{margin:0;font-size:15.5px;font-weight:800}
+  .dlg-body{padding:0 18px 16px;font-size:12.5px;color:var(--ink2)}
+  .kv{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .kv:last-of-type{border-bottom:none}
+  .kv .k{flex:0 0 92px;color:var(--ink3);font-weight:700;font-size:11.5px}
+  .kv .v{
+    flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11.5px;color:var(--ink);word-break:break-all;background:#faf8ff;
+    border:1px solid var(--line-2);border-radius:9px;padding:5px 8px;
+  }
+  .kv .copy{border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 8px;font-size:11px;color:var(--ink2)}
+  .kv .copy:hover{border-color:#cdbcfb;color:var(--accent)}
+  .dlg-note{margin:12px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink3)}
+  .dlg-body code{
+    background:#f6f2ff;border:1px solid #ece4fd;border-radius:6px;padding:1px 5px;
+    font-size:11px;color:#5f43c9;
+  }
+
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+    background:#2b2544;color:#fff;font-size:12.5px;font-weight:600;
+    padding:10px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(30,20,60,.3);
+    opacity:0;pointer-events:none;transition:.28s;z-index:99;max-width:calc(100vw - 32px);text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1080px){
+    .layout{grid-template-columns:1fr}
+    .chat-card{position:relative;top:0;height:min(72vh,660px);max-height:none}
+  }
+  @media (max-width:900px){
+    .duties{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:700px){
+    .duties{grid-template-columns:minmax(0,1fr)}
+    .agents{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:560px){
+    .app{padding:10px 10px 28px}
+    .brand{gap:9px}
+    .brand h1{font-size:16.5px;white-space:nowrap}
+    .brand p{display:none}
+    .brand-mark{width:36px;height:36px;border-radius:11px;font-size:18px}
+    .topbar{padding:6px 2px 10px;gap:8px}
+    .ghost-btn{padding:6px 10px;font-size:11.5px}
+    .conn{padding:6px 9px;font-size:11px}
+    .card-head{padding:12px 13px 8px}
+    .card-head .hint{display:none}
+    .agents{grid-template-columns:1fr;padding:0 10px 12px}
+    .map-card{padding:0 6px 6px}
+    .chat-card{height:min(78vh,620px)}
+    .messages{padding:10px 10px 4px}
+    .msg .body{max-width:calc(100% - 36px)}
+  }
+  @media (max-width:900px){
+    .money-form{grid-template-columns:1fr 1fr 1fr;grid-auto-rows:auto}
+    .money-form #mSource{grid-column:1 / -1;order:-1}
+    .money-form #mDate,.money-form #mAmount{grid-column:span 1}
+    .money-form #mAgent{grid-column:span 1}
+    .money-form button[type=submit]{grid-column:span 1}
+  }
+  @media (max-width:560px){
+    .tabs{padding:4px}
+    .tab{padding:8px 10px;font-size:12px}
+    .glance{grid-template-columns:1fr}
+    .duties{grid-template-columns:1fr;padding:0 10px 12px}
+    .money-top{grid-template-columns:1fr 1fr;padding:0 10px 10px}
+    .money-tile:first-child{grid-column:1 / -1}
+    .months{padding:0 12px 12px}
+    .days{padding:0 8px 10px;max-height:none}
+    .money-form{grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+    .money-form #mSource{grid-column:1 / -1;order:-1}
+    .money-form #mAgent{grid-column:1}
+    .money-form button[type=submit]{grid-column:2}
+  }
+  @media (max-width:760px){
+    .wl-form{grid-template-columns:1fr 1fr 1fr}
+    .wl-form #wlTitle{grid-column:1 / -1}
+    .wl-form #wlDetail{grid-column:1 / -1}
+    .wl-form button[type=submit]{grid-column:1 / -1}
+    .wlrow{flex-wrap:wrap}
+    .wl-side{flex-direction:row;align-items:center;width:100%;justify-content:flex-end}
+  }
+  @media (max-width:560px){
+    .wl-form{grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+    .wl-form #wlTitle,.wl-form #wlDetail{grid-column:1 / -1}
+    .wl-form button[type=submit]{grid-column:1 / -1}
+    .wl-list{padding:0 8px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🏢</div>
+      <div>
+        <h1>피클 합동 비서실</h1>
+        <p>Ai노예 · 지영솔2 · vooy · 부이2 — 한솔 님의 2D 오피스</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="ghost-btn" id="roomInfoBtn" type="button">방 정보</button>
+      <span class="conn" id="conn" title="실시간 DB 연결 상태"><i></i><span id="connText">연결 중…</span></span>
+    </div>
+  </header>
+
+  <div class="banner" id="banner"></div>
+
+  <main class="layout">
+    <section class="col-left">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="비서실 보기">
+        <button class="tab on" type="button" role="tab" aria-selected="true" data-panel="office">🏢 오피스</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-panel="duties">📋 업무분장 <span class="n" id="tabDutyCount">–</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-panel="worklogs">📝 업무 일지 <span class="n" id="tabWorklogCount">–</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-panel="earnings">💰 수익 <span class="n" id="tabMoneyBadge">–</span></button>
+      </nav>
+
+      <div class="panel" id="panel-office" data-panel="office">
+      <div class="card map-card">
+        <div class="card-head">
+          <h2>오피스 맵</h2>
+          <span class="hint">캐릭터를 누르면 상태 카드로 이동해요</span>
+        </div>
+        <div class="map-wrap" id="mapWrap">
+          <svg class="map" viewBox="0 0 1000 660" role="img" aria-label="작업실, 회의실, 라운지로 이루어진 2D 오피스 맵">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+                <stop offset="0" stop-color="#fdfcff"/><stop offset="1" stop-color="#f2eefc"/>
+              </linearGradient>
+              <pattern id="floorWork" width="44" height="44" patternUnits="userSpaceOnUse">
+                <rect width="44" height="44" fill="#fbeacf"/>
+                <path d="M0 44h44" stroke="#f3dcbb" stroke-width="2"/>
+                <path d="M44 0v44" stroke="#f7e5cc" stroke-width="1"/>
+              </pattern>
+              <pattern id="floorMeet" width="26" height="26" patternUnits="userSpaceOnUse">
+                <rect width="26" height="26" fill="#e8f2ff"/>
+                <path d="M0 26h26M26 0v26" stroke="#d9e9fb" stroke-width="1"/>
+              </pattern>
+              <pattern id="floorLounge" width="34" height="34" patternUnits="userSpaceOnUse">
+                <rect width="34" height="34" fill="#e9f8ee"/>
+                <circle cx="17" cy="17" r="1.4" fill="#d5eedd"/>
+              </pattern>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#6b4fc4" flood-opacity="0.10"/>
+              </filter>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#eaf6ff"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="1000" height="660" fill="url(#bg)"/>
+
+            <!-- ◀ 작업실 ▶ -->
+            <g>
+              <rect x="24" y="24" width="560" height="612" rx="26" fill="url(#floorWork)" stroke="#edd9ba" stroke-width="3"/>
+              <rect x="44" y="42" width="104" height="28" rx="14" fill="#fff" opacity=".92"/>
+              <text class="zone-label" x="96" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#9a7238">작업실</text>
+
+              <!-- 창문 -->
+              <g filter="url(#soft)">
+                <rect x="380" y="34" width="176" height="16" rx="7" fill="url(#glass)" stroke="#bcd9f7" stroke-width="2"/>
+                <path d="M468 36v12M404 36v12M428 36v12M492 36v12" stroke="#d3e7fb" stroke-width="2"/>
+              </g>
+
+              <!-- 벽 액자 -->
+              <g>
+                <rect x="262" y="40" width="74" height="52" rx="8" fill="#fff" stroke="#edd9ba" stroke-width="3"/>
+                <path d="M270 80l16-18 12 12 9-8 14 14z" fill="#cfe3ce"/>
+                <circle cx="316" cy="56" r="6" fill="#fbe0a6"/>
+              </g>
+              <!-- 대표 데스크 -->
+              <g filter="url(#soft)">
+                <rect x="120" y="140" width="196" height="84" rx="15" fill="#fffdf8" stroke="#ecdcc2" stroke-width="3"/>
+                <rect x="136" y="154" width="74" height="48" rx="7" fill="#3b3357"/>
+                <rect x="142" y="160" width="62" height="36" rx="4" fill="#a99bf5" opacity=".92"/>
+                <path d="M148 182l10-8 8 6 9-9 10 11" stroke="#fff" stroke-width="2" fill="none" opacity=".75" stroke-linecap="round"/>
+                <rect x="220" y="190" width="58" height="13" rx="5" fill="#f5efe3" stroke="#e8dbc4"/>
+                <circle cx="292" cy="168" r="9" fill="#fff" stroke="#ecdcc2" stroke-width="3"/>
+                <rect x="224" y="150" width="84" height="22" rx="7" fill="#f7f2e9" stroke="#e8dbc4"/>
+                <text x="266" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#8e7444">한솔 대표</text>
+              </g>
+              <!-- 대표 의자 -->
+              <g>
+                <rect x="170" y="108" width="52" height="26" rx="11" fill="#b6a4f1"/>
+                <rect x="174" y="128" width="44" height="10" rx="5" fill="#a891ee"/>
+              </g>
+              <!-- 캐비닛 -->
+              <g transform="translate(70,222)" filter="url(#soft)">
+                <rect width="96" height="52" rx="8" fill="#eef0f9" stroke="#dde1f2" stroke-width="2.5"/>
+                <path d="M0 26h96" stroke="#dde1f2" stroke-width="2"/>
+                <rect x="36" y="10" width="24" height="4" rx="2" fill="#c9cfe6"/>
+                <rect x="36" y="36" width="24" height="4" rx="2" fill="#c9cfe6"/>
+                <circle cx="86" cy="10" r="6" fill="#cfe8d8"/>
+              </g>
+
+              <!-- 메인 데스크 1 — Ai노예 -->
+              <g filter="url(#soft)">
+                <rect x="38" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#e6ddf8" stroke-width="3"/>
+                <rect x="52" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="56" y="332" width="48" height="30" rx="3" fill="#b7a3fa" opacity=".95"/>
+                <rect x="114" y="354" width="36" height="11" rx="4" fill="#f3eefc" stroke="#e4daf8"/>
+                <circle cx="146" cy="336" r="7" fill="#fff" stroke="#e6ddf8" stroke-width="2.6"/>
+              </g>
+              <g>
+                <rect x="75" y="288" width="50" height="24" rx="10" fill="#c3b3f6"/>
+                <rect x="79" y="308" width="42" height="8" rx="4" fill="#b09cf1"/>
+              </g>
+
+              <!-- 이름표 — Ai노예 -->
+              <g>
+                <rect x="60" y="370" width="80" height="17" rx="7" fill="#f6f1ff" stroke="#e4daf8" stroke-width="1.6"/>
+                <text x="100" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6a4fc0">Ai노예</text>
+              </g>
+
+              <!-- 메인 데스크 2 — 지영솔2 -->
+              <g filter="url(#soft)">
+                <rect x="174" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#d9efe9" stroke-width="3"/>
+                <rect x="188" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="192" y="332" width="48" height="30" rx="3" fill="#7fdcc6" opacity=".95"/>
+                <rect x="250" y="354" width="36" height="11" rx="4" fill="#eefaf6" stroke="#cdeee4"/>
+                <circle cx="282" cy="336" r="7" fill="#fff" stroke="#d9efe9" stroke-width="2.6"/>
+              </g>
+              <g>
+                <rect x="211" y="288" width="50" height="24" rx="10" fill="#8fe6d2"/>
+                <rect x="215" y="308" width="42" height="8" rx="4" fill="#74d9c1"/>
+              </g>
+
+              <!-- 이름표 — 지영솔2 -->
+              <g>
+                <rect x="196" y="370" width="80" height="17" rx="7" fill="#effaf7" stroke="#cdeee4" stroke-width="1.6"/>
+                <text x="236" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f7a63">지영솔2</text>
+              </g>
+
+              <!-- 메인 데스크 3 — vooy -->
+              <g filter="url(#soft)">
+                <rect x="310" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#f7dbe7" stroke-width="3"/>
+                <rect x="324" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="328" y="332" width="48" height="30" rx="3" fill="#f4a8c2" opacity=".95"/>
+                <rect x="386" y="354" width="36" height="11" rx="4" fill="#fdf0f5" stroke="#f7dbe7"/>
+                <circle cx="418" cy="336" r="7" fill="#fff" stroke="#f7dbe7" stroke-width="2.6"/>
+              </g>
+              <g>
+                <rect x="347" y="288" width="50" height="24" rx="10" fill="#f7bcd2"/>
+                <rect x="351" y="308" width="42" height="8" rx="4" fill="#f2a8c2"/>
+              </g>
+
+              <!-- 이름표 — vooy -->
+              <g>
+                <rect x="332" y="370" width="80" height="17" rx="7" fill="#fdf0f5" stroke="#f7dbe7" stroke-width="1.6"/>
+                <text x="372" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a8395c">vooy</text>
+              </g>
+
+              <!-- 메인 데스크 4 — 부이2 -->
+              <g filter="url(#soft)">
+                <rect x="446" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#cfe6f8" stroke-width="3"/>
+                <rect x="460" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="464" y="332" width="48" height="30" rx="3" fill="#8ec9f2" opacity=".95"/>
+                <rect x="522" y="354" width="36" height="11" rx="4" fill="#eef8ff" stroke="#cfe6f8"/>
+                <circle cx="554" cy="336" r="7" fill="#fff" stroke="#cfe6f8" stroke-width="2.6"/>
+              </g>
+              <g>
+                <rect x="483" y="288" width="50" height="24" rx="10" fill="#a9d9f5"/>
+                <rect x="487" y="308" width="42" height="8" rx="4" fill="#8ecbf0"/>
+              </g>
+
+              <!-- 이름표 — 부이2 -->
+              <g>
+                <rect x="468" y="370" width="80" height="17" rx="7" fill="#eef8ff" stroke="#cfe6f8" stroke-width="1.6"/>
+                <text x="508" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f6fa8">부이2</text>
+              </g>
+
+              <!-- 책장 -->
+              <g transform="translate(0,-104)" filter="url(#soft)">
+                <rect x="500" y="240" width="58" height="88" rx="9" fill="#f6ecd9" stroke="#e7d5b7" stroke-width="2"/>
+                <rect x="506" y="248" width="46" height="8" rx="3" fill="#e0cbaa"/>
+                <rect x="506" y="268" width="46" height="8" rx="3" fill="#e0cbaa"/>
+                <rect x="506" y="288" width="46" height="8" rx="3" fill="#e0cbaa"/>
+                <rect x="509" y="258" width="6" height="10" fill="#b7a3fa"/><rect x="518" y="257" width="5" height="11" fill="#f0a03a"/>
+                <rect x="526" y="259" width="6" height="9" fill="#7fdcc6"/><rect x="536" y="257" width="5" height="11" fill="#e2796a"/>
+                <rect x="509" y="278" width="6" height="10" fill="#8fb7f0"/><rect x="518" y="277" width="5" height="11" fill="#f0a03a"/>
+                <rect x="526" y="279" width="6" height="9" fill="#b7a3fa"/><rect x="536" y="277" width="5" height="11" fill="#7fdcc6"/>
+                <rect x="509" y="298" width="6" height="10" fill="#e2796a"/><rect x="518" y="297" width="5" height="11" fill="#8fb7f0"/>
+                <rect x="526" y="299" width="6" height="9" fill="#f0a03a"/><rect x="536" y="297" width="5" height="11" fill="#b7a3fa"/>
+              </g>
+
+              <!-- 화분 -->
+              <g transform="translate(540,232)">
+                <path d="M0 26h30l-4 20H4z" fill="#e8b98c"/>
+                <rect x="-3" y="22" width="36" height="8" rx="4" fill="#ddab7c"/>
+                <path d="M15 22C15 10 6 8 2 2c10-2 13 6 13 12 0-8 4-14 13-13-3 7-9 9-13 21z" fill="#7ec9a3"/>
+              </g>
+
+              <!-- 러그 & 라운드 테이블 -->
+              <ellipse cx="296" cy="536" rx="206" ry="70" fill="#f7e3c4" opacity=".72"/>
+              <ellipse cx="296" cy="536" rx="188" ry="58" fill="none" stroke="#efd3ab" stroke-width="2" stroke-dasharray="9 9"/>
+              <g filter="url(#soft)">
+                <ellipse cx="296" cy="528" rx="74" ry="36" fill="#fffdf8" stroke="#efdfc6" stroke-width="3"/>
+                <rect x="276" y="512" width="40" height="26" rx="3" fill="#f3e6d1" stroke="#e6d4b8"/>
+                <path d="M280 518h32M280 525h32" stroke="#e2cfb1" stroke-width="1.5"/>
+                <circle cx="332" cy="520" r="7" fill="#fff" stroke="#e6d4b8" stroke-width="2.5"/>
+              </g>
+              <!-- 서류 상자 -->
+              <g transform="translate(452,486)" filter="url(#soft)">
+                <rect width="86" height="62" rx="7" fill="#f0dcc0" stroke="#e2caa6" stroke-width="2"/>
+                <rect x="0" y="20" width="86" height="5" fill="#e2caa6"/>
+                <rect x="36" y="0" width="14" height="26" rx="3" fill="#faf0df" stroke="#e2caa6"/>
+                <text x="43" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#a98a5c">서류</text>
+              </g>
+              <!-- 커피 머신 -->
+              <g transform="translate(56,506)" filter="url(#soft)">
+                <rect x="0" y="0" width="50" height="64" rx="9" fill="#fff" stroke="#e6e3f1" stroke-width="2.5"/>
+                <rect x="8" y="8" width="34" height="16" rx="4" fill="#eae5f6"/>
+                <circle cx="25" cy="40" r="7" fill="#f3eefc" stroke="#e0d9f3" stroke-width="2"/>
+                <rect x="14" y="56" width="22" height="8" rx="3" fill="#ece7f8"/>
+              </g>
+            </g>
+
+            <!-- ◀ 회의실 ▶ -->
+            <g>
+              <rect x="608" y="24" width="368" height="276" rx="26" fill="url(#floorMeet)" stroke="#d5e6fa" stroke-width="3"/>
+              <rect x="628" y="42" width="104" height="28" rx="14" fill="#fff" opacity=".92"/>
+              <text class="zone-label" x="680" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#4b76a8">회의실</text>
+
+              <!-- 벽시계 -->
+              <g transform="translate(930,74)">
+                <circle r="17" fill="#fff" stroke="#cfe0f6" stroke-width="3"/>
+                <path d="M0 -9v9l6 4" stroke="#7c9cc4" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- 원탁 -->
+              <g filter="url(#soft)">
+                <ellipse cx="792" cy="194" rx="96" ry="58" fill="#fff" stroke="#d7e7fb" stroke-width="3"/>
+                <ellipse cx="792" cy="188" rx="72" ry="40" fill="#f1f7ff"/>
+                <ellipse cx="792" cy="188" rx="26" ry="15" fill="#e2eefc"/>
+                <circle cx="792" cy="188" r="5" fill="#bcd4f1"/>
+              </g>
+              <g>
+                <rect x="756" y="176" width="34" height="24" rx="3" fill="#3b3357"/>
+                <rect x="760" y="179" width="26" height="18" rx="2" fill="#8fb7f0"/>
+                <path d="M750 202h46l-4 6h-38z" fill="#4a4566"/>
+                <rect x="800" y="182" width="30" height="20" rx="2" fill="#fff" stroke="#d7e7fb"/>
+                <path d="M805 188h20M805 194h14" stroke="#cfdff2" stroke-width="1.5"/>
+              </g>
+              <!-- 의자 -->
+              <g>
+                <rect x="762" y="116" width="60" height="22" rx="10" fill="#c5dcf6"/>
+                <rect x="712" y="248" width="56" height="20" rx="9" fill="#c5dcf6"/>
+                <rect x="816" y="248" width="56" height="20" rx="9" fill="#c5dcf6"/>
+                <rect x="664" y="182" width="22" height="26" rx="10" fill="#c5dcf6"/>
+                <rect x="898" y="182" width="22" height="26" rx="10" fill="#c5dcf6"/>
+              </g>
+              <!-- 화이트보드 -->
+              <g filter="url(#soft)">
+                <rect x="880" y="104" width="76" height="10" rx="5" fill="#fff" stroke="#d7e7fb" stroke-width="2"/>
+                <rect x="888" y="106" width="24" height="3" rx="1.5" fill="#8fb7f0"/>
+                <rect x="916" y="106" width="18" height="3" rx="1.5" fill="#f0a03a"/>
+              </g>
+              <!-- 화분 -->
+              <g transform="translate(628,240)">
+                <path d="M0 22h26l-4 18H4z" fill="#e8b98c"/>
+                <rect x="-3" y="18" width="32" height="8" rx="4" fill="#ddab7c"/>
+                <path d="M13 18C13 8 5 6 1 1c9-2 12 5 12 11 0-7 4-12 12-11-3 6-8 8-12 17z" fill="#7ec9a3"/>
+              </g>
+            </g>
+
+            <!-- ◀ 라운지 ▶ -->
+            <g>
+              <rect x="608" y="324" width="368" height="312" rx="26" fill="url(#floorLounge)" stroke="#cfead9" stroke-width="3"/>
+              <rect x="628" y="342" width="104" height="28" rx="14" fill="#fff" opacity=".92"/>
+              <text class="zone-label" x="680" y="361" text-anchor="middle" font-size="13" font-weight="700" fill="#4c8a6b">라운지</text>
+
+              <!-- 러그 -->
+              <ellipse cx="790" cy="500" rx="150" ry="86" fill="#f4fbf6" opacity=".9"/>
+              <ellipse cx="790" cy="500" rx="136" ry="74" fill="none" stroke="#d9f0e3" stroke-width="2" stroke-dasharray="9 9"/>
+
+              <!-- 소파 -->
+              <g filter="url(#soft)">
+                <rect x="648" y="356" width="176" height="52" rx="20" fill="#c9e9d6" stroke="#b2ddc4" stroke-width="3"/>
+                <rect x="656" y="344" width="160" height="28" rx="14" fill="#dcf3e6"/>
+                <rect x="666" y="368" width="60" height="32" rx="13" fill="#eefaf3"/>
+                <rect x="736" y="368" width="60" height="32" rx="13" fill="#eefaf3"/>
+                <rect x="644" y="360" width="16" height="44" rx="8" fill="#bfe4ce"/>
+                <rect x="812" y="360" width="16" height="44" rx="8" fill="#bfe4ce"/>
+              </g>
+
+              <!-- 커피 테이블 -->
+              <g filter="url(#soft)">
+                <ellipse cx="782" cy="470" rx="76" ry="42" fill="#fff" stroke="#e2ede6" stroke-width="3"/>
+                <ellipse cx="782" cy="466" rx="58" ry="28" fill="#f8fdfa"/>
+                <circle cx="762" cy="462" r="9" fill="#fff" stroke="#e0e8e2" stroke-width="2.5"/>
+                <path d="M753 460c0-6 4-9 9-9" stroke="#cfe3d8" stroke-width="2" fill="none"/>
+                <circle cx="762" cy="462" r="4.5" fill="#c98a5a"/>
+                <rect x="784" y="456" width="30" height="16" rx="3" fill="#f0c97a"/>
+                <rect x="784" y="456" width="30" height="5" rx="2" fill="#e2b45f"/>
+              </g>
+
+              <!-- 바닥 쿠션 -->
+              <ellipse cx="676" cy="556" rx="34" ry="14" fill="#dfe0f7" stroke="#cdcff0" stroke-width="2"/>
+              <ellipse cx="676" cy="550" rx="30" ry="11" fill="#ececff"/>
+              <ellipse cx="758" cy="556" rx="34" ry="14" fill="#fde2ec" stroke="#f5cadb" stroke-width="2"/>
+              <ellipse cx="758" cy="550" rx="30" ry="11" fill="#fdf0f5"/>
+              <ellipse cx="840" cy="556" rx="34" ry="14" fill="#d9f1e6" stroke="#c3e7d8" stroke-width="2"/>
+              <ellipse cx="840" cy="550" rx="30" ry="11" fill="#ecfbf4"/>
+              <ellipse cx="922" cy="556" rx="32" ry="13" fill="#d8ecfa" stroke="#c2dff3" stroke-width="2"/>
+              <ellipse cx="922" cy="550" rx="28" ry="10" fill="#eef8ff"/>
+
+              <!-- 스탠드 -->
+              <g transform="translate(636,470)">
+                <path d="M0 0v54" stroke="#b9c4d8" stroke-width="3"/>
+                <path d="M-16 0h32l-6-16h-20z" fill="#f7d98a" stroke="#e8c473" stroke-width="2"/>
+                <ellipse cx="0" cy="56" rx="14" ry="5" fill="#c8d2e2"/>
+              </g>
+
+              <!-- 화분 -->
+              <g transform="translate(920,336)">
+                <path d="M0 26h32l-5 22H5z" fill="#e8b98c"/>
+                <rect x="-3" y="22" width="38" height="8" rx="4" fill="#ddab7c"/>
+                <path d="M16 22C16 10 7 8 2 2c11-2 14 6 14 13 0-8 5-15 14-13-3 7-10 9-14 20z" fill="#7ec9a3"/>
+              </g>
+            </g>
+          </svg>
+          <div class="avatars" id="avatars"></div>
+        </div>
+      </div>
+
+      <div class="glance">
+        <button class="glance-btn" type="button" data-goto="duties">
+          <span class="glance-ico" style="background:#f4f0ff" aria-hidden="true">📋</span>
+          <span class="glance-txt"><b>업무분장</b><small id="glanceDutyText">불러오는 중…</small></span>
+          <span class="glance-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="glance-btn" type="button" data-goto="earnings">
+          <span class="glance-ico" style="background:#eafaf5" aria-hidden="true">💰</span>
+          <span class="glance-txt"><b>수익</b><small id="glanceMoneyText">불러오는 중…</small></span>
+          <span class="glance-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div class="card status-card">
+        <div class="card-head">
+          <h2>비서실 현황</h2>
+          <span class="hint">상태를 바꾸면 캐릭터가 그 방으로 이동해요</span>
+        </div>
+        <div class="agents" id="agentCards"></div>
+      </div>
+      </div><!-- /panel-office -->
+
+      <div class="panel" id="panel-duties" data-panel="duties" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>피클별 업무분장</h2>
+            <span class="hint">✎로 고치고 ✕로 지울 수 있어요 · 아래에서 새 업무 추가</span>
+          </div>
+          <div class="duties">
+            <article class="duty-card" data-agent="ainoye">
+              <div class="duty-head">
+                <span class="duty-dot" style="background:#8b6df0" aria-hidden="true"></span>
+                <span class="duty-name">Ai노예</span>
+                <span class="duty-role">실무 총괄</span>
+                <span class="duty-count" id="dutyCount-ainoye">–</span>
+              </div>
+              <ul class="duty-list" id="dutyList-ainoye"></ul>
+              <form class="duty-form" data-agent="ainoye">
+                <input type="text" name="title" placeholder="새 업무 (예: 게임 블로그 임시저장)" aria-label="Ai노예 새 업무" />
+                <div class="row">
+                  <input type="text" name="when" placeholder="매일 10:30" aria-label="시간" />
+                  <input type="text" name="memo" placeholder="메모" aria-label="메모" />
+                  <button class="mini-btn primary" type="submit">추가</button>
+                </div>
+              </form>
+            </article>
+            <article class="duty-card" data-agent="jiyeongsol2">
+              <div class="duty-head">
+                <span class="duty-dot" style="background:#3ec9ab" aria-hidden="true"></span>
+                <span class="duty-name">지영솔2</span>
+                <span class="duty-role">설문·채널</span>
+                <span class="duty-count" id="dutyCount-jiyeongsol2">–</span>
+              </div>
+              <ul class="duty-list" id="dutyList-jiyeongsol2"></ul>
+              <form class="duty-form" data-agent="jiyeongsol2">
+                <input type="text" name="title" placeholder="새 업무 (예: 쓰레드 초대장 관리)" aria-label="지영솔2 새 업무" />
+                <div class="row">
+                  <input type="text" name="when" placeholder="매일 14:00" aria-label="시간" />
+                  <input type="text" name="memo" placeholder="메모" aria-label="메모" />
+                  <button class="mini-btn primary" type="submit">추가</button>
+                </div>
+              </form>
+            </article>
+            <article class="duty-card" data-agent="vooy">
+              <div class="duty-head">
+                <span class="duty-dot" style="background:#e8849f" aria-hidden="true"></span>
+                <span class="duty-name">vooy</span>
+                <span class="duty-role">역할 배정 전</span>
+                <span class="duty-count" id="dutyCount-vooy">–</span>
+              </div>
+              <ul class="duty-list" id="dutyList-vooy"></ul>
+              <form class="duty-form" data-agent="vooy">
+                <input type="text" name="title" placeholder="새 업무 (vooy에게 맡길 일)" aria-label="vooy 새 업무" />
+                <div class="row">
+                  <input type="text" name="when" placeholder="시간" aria-label="시간" />
+                  <input type="text" name="memo" placeholder="메모" aria-label="메모" />
+                  <button class="mini-btn primary" type="submit">추가</button>
+                </div>
+              </form>
+            </article>
+            <article class="duty-card" data-agent="vooy2">
+              <div class="duty-head">
+                <span class="duty-dot" style="background:#5aa9e6" aria-hidden="true"></span>
+                <span class="duty-name">부이2</span>
+                <span class="duty-role">역할 배정 전</span>
+                <span class="duty-count" id="dutyCount-vooy2">–</span>
+              </div>
+              <ul class="duty-list" id="dutyList-vooy2"></ul>
+              <form class="duty-form" data-agent="vooy2">
+                <input type="text" name="title" placeholder="새 업무 (부이2에게 맡길 일)" aria-label="부이2 새 업무" />
+                <div class="row">
+                  <input type="text" name="when" placeholder="시간" aria-label="시간" />
+                  <input type="text" name="memo" placeholder="메모" aria-label="메모" />
+                  <button class="mini-btn primary" type="submit">추가</button>
+                </div>
+              </form>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-worklogs" data-panel="worklogs" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>업무 일지 <span style="font-weight:600;color:var(--ink3);font-size:12px">업무 수행 내역</span></h2>
+            <span class="hint">피클들이 실제로 처리한 일을 여기서 바로 확인해요</span>
+          </div>
+          <div class="money-top" id="wlTiles"></div>
+          <div class="sub-head"><span>담당자</span><span class="hint">눌러서 걸러 보기</span></div>
+          <div class="agent-split" id="wlAgents"></div>
+          <div class="wl-bar">
+            <select id="wlStatus" aria-label="상태 필터">
+              <option value="all">상태 전체</option>
+              <option value="완료">완료</option>
+              <option value="진행중">진행중</option>
+              <option value="대기">대기</option>
+            </select>
+            <select id="wlSort" aria-label="정렬">
+              <option value="new">최신순</option>
+              <option value="old">오래된순</option>
+            </select>
+            <input type="search" id="wlSearch" placeholder="제목·내용·카테고리 검색" aria-label="업무 일지 검색" />
+          </div>
+          <div class="wl-list" id="wlList" aria-live="polite"></div>
+          <form class="wl-form" id="wlForm">
+            <select id="wlAgent" aria-label="담당 피클">
+              <option value="jiyeongsol2">지영솔2</option>
+              <option value="ainoye">Ai노예</option>
+              <option value="vooy">vooy</option>
+              <option value="vooy2">부이2</option>
+              <option value="hansol">한솔</option>
+            </select>
+            <select id="wlCategory" aria-label="카테고리">
+              <option value="설문·퀴즈">설문·퀴즈</option>
+              <option value="체험단">체험단</option>
+              <option value="출석체크">출석체크</option>
+              <option value="블로그">블로그</option>
+              <option value="쓰레드">쓰레드</option>
+              <option value="시스템">시스템</option>
+              <option value="기타">기타</option>
+            </select>
+            <input type="text" id="wlTitle" placeholder="업무 제목 (예: 링블 체험단 8건 신청)" aria-label="업무 제목" />
+            <select id="wlNewStatus" aria-label="상태">
+              <option value="완료">완료</option>
+              <option value="진행중">진행중</option>
+              <option value="대기">대기</option>
+            </select>
+            <button class="mini-btn primary" type="submit">추가</button>
+            <input type="text" id="wlDetail" placeholder="상세 내역 (건수·발표일·링크 등)" aria-label="상세 내역" />
+          </form>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-earnings" data-panel="earnings" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>수익 대시보드</h2>
+            <span class="hint">네이버페이·경품·설문·리뷰 포인트를 한곳에</span>
+          </div>
+          <div class="money-top" id="moneyTiles"></div>
+          <div class="sub-head"><span>담당자별 누적</span><span class="hint">눌러서 내역 거르기</span></div>
+          <div class="agent-split" id="moneyAgents"></div>
+          <div class="sub-head"><span>월별 합계</span><span class="hint">많은 달만 막대로 비교</span></div>
+          <div class="months" id="moneyMonths"></div>
+          <div class="sub-head"><span>일별 내역</span><span class="hint">날짜별 묶음 · ✕로 삭제</span></div>
+          <div class="days" id="moneyDays"></div>
+          <form class="money-form" id="moneyForm">
+            <input type="date" id="mDate" aria-label="날짜" required />
+            <input type="number" id="mAmount" min="0" step="1" inputmode="numeric" placeholder="금액(원)" aria-label="금액" required />
+            <input type="text" id="mSource" placeholder="출처 / 메모 (예: 네이버페이 클릭 적립)" aria-label="출처 메모" />
+            <select id="mAgent" aria-label="담당 피클">
+              <option value="ainoye">Ai노예</option>
+              <option value="jiyeongsol2">지영솔2</option>
+              <option value="vooy">vooy</option>
+              <option value="vooy2">부이2</option>
+              <option value="both">공동</option>
+            </select>
+            <button class="mini-btn primary" type="submit">추가</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chat-card">
+      <div class="card-head chat-head">
+        <h2>실시간 채팅</h2>
+        <span class="hint" id="msgCount"></span>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="composer">
+        <div class="mentions">
+          <button class="mention" type="button" data-id="ainoye" data-mention="@Ai노예">@Ai노예</button>
+          <button class="mention" type="button" data-id="jiyeongsol2" data-mention="@지영솔2">@지영솔2</button>
+          <button class="mention" type="button" data-id="vooy" data-mention="@vooy">@vooy</button>
+          <button class="mention" type="button" data-id="vooy2" data-mention="@부이2">@부이2</button>
+          <button class="mention" type="button" data-id="all" data-mention="@전체">@전체</button>
+        </div>
+        <div class="composer-row">
+          <select id="authorSel" class="who-select" aria-label="보내는 사람">
+            <option value="hansol">한솔</option>
+            <option value="ainoye">Ai노예</option>
+            <option value="jiyeongsol2">지영솔2</option>
+            <option value="vooy">vooy</option>
+            <option value="vooy2">부이2</option>
+          </select>
+          <textarea id="msgInput" rows="1" placeholder="메시지를 입력하세요 (Enter 전송 · Shift+Enter 줄바꿈)" aria-label="메시지 입력"></textarea>
+          <button class="send-btn" id="sendBtn" type="button" aria-label="보내기">➤</button>
+        </div>
+        <p class="composer-note" id="typingNote">Firebase Realtime Database로 실시간 동기화됩니다</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="roomDialog">
+  <div class="dlg-head">
+    <h3>방 정보</h3>
+    <button class="mini-btn" id="dlgClose" type="button">닫기</button>
+  </div>
+  <div class="dlg-body">
+    <div class="kv"><span class="k">페이지</span><span class="v" id="vPage"></span><button class="copy" data-copy="vPage" type="button">복사</button></div>
+    <div class="kv"><span class="k">DB 주소</span><span class="v" id="vDb"></span><button class="copy" data-copy="vDb" type="button">복사</button></div>
+    <div class="kv"><span class="k">방 ID</span><span class="v" id="vRoom"></span><button class="copy" data-copy="vRoom" type="button">복사</button></div>
+    <p class="dlg-note">
+      다른 피클(예: 지영솔2·vooy·부이2)은 위 DB 주소에 REST로 바로 읽고 쓸 수 있어요.<br>
+      상태 변경: <code>PATCH /rooms/…/agents/jiyeongsol2.json</code> 에 <code>{"room":"meeting","status":"회의 중"}</code><br>
+      메시지: <code>POST /rooms/…/messages.json</code> 에 <code>{"authorId":"jiyeongsol2","author":"지영솔2","text":"…","target":"hansol","ts":…}</code><br>
+      <b>방 ID를 아는 사람은 누구나 읽고 쓸 수 있으니</b>, 민감한 내용은 올리지 마세요.
+    </p>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* ════════════════════════════════════════════════════════
+   피클 합동 비서실 — Firebase Realtime Database 연동
+   ════════════════════════════════════════════════════════ */
+const DB_URL   = 'https://pickle-office-hs-default-rtdb.asia-southeast1.firebasedatabase.app';
+const ROOM_KEY = 'hs-office-5341e170efdd';
+const ROOT     = `rooms/${ROOM_KEY}`;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC2bGRnspK7iHWLQqP-dyuH12Vv7giMHBU",
+  authDomain: "pickle-office-hs.firebaseapp.com",
+  databaseURL: DB_URL,
+  projectId: "pickle-office-hs",
+  storageBucket: "pickle-office-hs.firebasestorage.app",
+  messagingSenderId: "1012831046863",
+  appId: "1:1012831046863:web:ff16b9dcdea99433df7bba"
+};
+
+/* ── 사람/피클 정의 ─────────────────────────────────── */
+const PEOPLE = {
+  hansol:       { name:'한솔',    role:'대표', color:'#39476b', tagCls:'leader', kind:'hansol' },
+  ainoye:       { name:'Ai노예',  role:'피클', color:'#8b6df0', tagCls:'lilac',  kind:'ainoye' },
+  jiyeongsol2:  { name:'지영솔2', role:'피클', color:'#3ec9ab', tagCls:'mint',   kind:'jiyeongsol2' },
+  vooy:         { name:'vooy',   role:'피클', color:'#e8849f', tagCls:'rose',   kind:'vooy' },
+  vooy2:        { name:'부이2',  role:'피클', color:'#5aa9e6', tagCls:'sky',    kind:'vooy2' }
+};
+const ORDER = ['hansol','ainoye','jiyeongsol2','vooy','vooy2'];
+
+const ZONES = { work:'작업실', meeting:'회의실', lounge:'라운지' };
+const STATUSES = ['대기 중','작업 중','회의 중','휴식 중','자리 비움'];
+
+/* 맵 안 위치(%): [x, y] — 캐릭터 발끝 기준 */
+const POS = {
+  work:    { hansol:[19.6,21.2], ainoye:[10.0,48.2],  jiyeongsol2:[23.6,48.2],  vooy:[37.2,48.2],  vooy2:[50.8,48.2] },
+  meeting: { hansol:[79.2,19.7], ainoye:[68.6,30.3],  jiyeongsol2:[89.8,30.3],  vooy:[74.0,40.6],  vooy2:[84.4,40.6] },
+  lounge:  { hansol:[73.3,53.9], ainoye:[84.0,81.8],  jiyeongsol2:[67.6,81.8],  vooy:[75.8,81.8],  vooy2:[92.2,81.8] }
+};
+/* 아바타 안 겹치게 소폭 흔들기 */
+const NUDGE = { hansol:[0,0], ainoye:[-2,0], jiyeongsol2:[2,0], vooy:[0,0], vooy2:[0,0] };
+
+const STATUS_CLASS = {
+  '대기 중':'wait', '작업 중':'work', '회의 중':'meet', '휴식 중':'rest', '자리 비움':'away'
+};
+/* 다른 피클이 영문·약어 상태를 써도 화면에는 한국어로 보이게 */
+const STATUS_ALIAS = {
+  idle:'대기 중', wait:'대기 중', waiting:'대기 중', working:'작업 중', work:'작업 중',
+  meeting:'회의 중', meet:'회의 중', rest:'휴식 중', break:'휴식 중', away:'자리 비움', offline:'자리 비움'
+};
+const displayStatus = s => {
+  const raw = String(s == null ? '' : s).trim();
+  if (!raw) return '';
+  if (STATUS_CLASS[raw]) return raw;
+  return STATUS_ALIAS[raw.toLowerCase()] || raw;
+};
+const statusClass = s => 's-' + (STATUS_CLASS[s] || 'wait');
+
+/* ── 아바타 그림 ────────────────────────────────────── */
+const FACE_EYES = (cx1,cx2,cy,c) => `
+  <circle cx="${cx1}" cy="${cy}" r="2.1" fill="${c}"/><circle cx="${cx2}" cy="${cy}" r="2.1" fill="${c}"/>`;
+
+const AVATAR_SVG = {
+  hansol: `<svg class="char" viewBox="0 0 64 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="32" cy="72.5" rx="15" ry="4.2" fill="#2b2450" opacity=".13"/>
+    <rect x="24" y="61" width="7.5" height="11" rx="3.4" fill="#3b3b4d"/>
+    <rect x="33" y="61" width="7.5" height="11" rx="3.4" fill="#3b3b4d"/>
+    <path d="M18.5 45c0-8.5 6-13.5 13.5-13.5S45.5 36.5 45.5 45v18.5a3.6 3.6 0 0 1-3.6 3.6H22.1a3.6 3.6 0 0 1-3.6-3.6z" fill="#39476b"/>
+    <path d="M27.6 33.6h8.8L32 45.4z" fill="#f8faff"/>
+    <path d="M32 41.5l2.9 5.4-2.9 8.2-2.9-8.2z" fill="#a78bfa"/>
+    <path d="M27.6 33.6 32 41.5l4.4-7.9" fill="none" stroke="#e7ecfa" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="32" cy="24" r="13.2" fill="#ffe3cd"/>
+    <path d="M18.8 23.6c0-8.2 6-12.6 13.2-12.6s13.2 4.4 13.2 12.6c0 1.9-.7 3.1-.7 3.1-.9-4.2-2.9-6.4-6.2-6.6 1.2-1.9.2-3 .2-3-3.2 3.2-9.4 3.2-13.4 2.1-1.9 1-2.9 2.2-3 3.7-1.9.6-3.3-.3-3.3-.3z" fill="#2c2c3a"/>
+    ${FACE_EYES(27.2,36.8,25,'#2c2c3a')}
+    <path d="M29.6 30.2q2.4 2 4.8 0" stroke="#bd7a5f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="23" cy="29.4" r="2.3" fill="#ffb3a7" opacity=".58"/>
+    <circle cx="41" cy="29.4" r="2.3" fill="#ffb3a7" opacity=".58"/>
+  </svg>`,
+
+  ainoye: `<svg class="char" viewBox="0 0 64 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="32" cy="73" rx="17" ry="4.4" fill="#3a2a7a" opacity=".14"/>
+    <path d="M32 34.5c11.6 0 19.6 8.2 19.6 19.2 0 10.3-8.4 17.3-19.6 17.3S12.4 64 12.4 53.7c0-11 8-19.2 19.6-19.2z" fill="#b9a4f8"/>
+    <ellipse cx="11.6" cy="52" rx="4.4" ry="7" fill="#c9b8fb" transform="rotate(-20 11.6 52)"/>
+    <ellipse cx="52.4" cy="52" rx="4.4" ry="7" fill="#c9b8fb" transform="rotate(20 52.4 52)"/>
+    <circle cx="32" cy="55" r="8.6" fill="none" stroke="#8a6bf5" stroke-width="4"/>
+    <circle cx="32" cy="24" r="16" fill="#cdbcfc"/>
+    <path d="M17.6 20.6c.6-8.6 6.8-13.4 14.4-13.4s13.8 4.8 14.4 13.4" fill="none" stroke="#c0adfb" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    ${FACE_EYES(25.8,38.2,23.4,'#3b2f6b')}
+    <path d="M29.4 29.6q2.6 2.2 5.2 0" stroke="#6b54c9" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="20.8" cy="27.6" r="2.6" fill="#ffb3c7" opacity=".55"/>
+    <circle cx="43.2" cy="27.6" r="2.6" fill="#ffb3c7" opacity=".55"/>
+    <path d="M50.4 8.4l1.7 4.3 4.3 1.7-4.3 1.7-1.7 4.3-1.7-4.3-4.3-1.7 4.3-1.7z" fill="#f7d774" opacity=".95"/>
+  </svg>`,
+
+  jiyeongsol2: `<svg class="char" viewBox="0 0 64 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="32" cy="73" rx="17" ry="4.4" fill="#1e5c4e" opacity=".13"/>
+    <path d="M32 34.5c11.6 0 19.6 8.2 19.6 19.2 0 10.3-8.4 17.3-19.6 17.3S12.4 64 12.4 53.7c0-11 8-19.2 19.6-19.2z" fill="#7fe0cb"/>
+    <ellipse cx="11.6" cy="52" rx="4.4" ry="7" fill="#a5ecd9" transform="rotate(-20 11.6 52)"/>
+    <ellipse cx="52.4" cy="52" rx="4.4" ry="7" fill="#a5ecd9" transform="rotate(20 52.4 52)"/>
+    <circle cx="32" cy="55" r="8.6" fill="none" stroke="#38b79c" stroke-width="4"/>
+    <circle cx="32" cy="24" r="16" fill="#9af0de"/>
+    <path d="M32 9.4c0-4.4 3.4-6.4 6.6-6.4-.4 4.4-3.2 6.4-6.6 6.4z" fill="#4fc7a4"/>
+    <path d="M32 9.4c0-4.4-3.4-6.4-6.6-6.4.4 4.4 3.2 6.4 6.6 6.4z" fill="#4fc7a4"/>
+    <path d="M32 9.6v3.2" stroke="#3aa98b" stroke-width="2.2" stroke-linecap="round"/>
+    ${FACE_EYES(25.8,38.2,23.6,'#215048')}
+    <path d="M29.4 30q2.6 2.2 5.2 0" stroke="#2e8f79" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="20.8" cy="27.8" r="2.6" fill="#ffb3c7" opacity=".55"/>
+    <circle cx="43.2" cy="27.8" r="2.6" fill="#ffb3c7" opacity=".55"/>
+  </svg>`,
+
+  vooy: `<svg class="char" viewBox="0 0 64 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="32" cy="73" rx="17" ry="4.4" fill="#7c2f45" opacity=".13"/>
+    <path d="M32 34.5c11.6 0 19.6 8.2 19.6 19.2 0 10.3-8.4 17.3-19.6 17.3S12.4 64 12.4 53.7c0-11 8-19.2 19.6-19.2z" fill="#f7a8c4"/>
+    <ellipse cx="11.6" cy="52" rx="4.4" ry="7" fill="#fbc0d5" transform="rotate(-20 11.6 52)"/>
+    <ellipse cx="52.4" cy="52" rx="4.4" ry="7" fill="#fbc0d5" transform="rotate(20 52.4 52)"/>
+    <circle cx="32" cy="55" r="8.6" fill="none" stroke="#e07d9e" stroke-width="4"/>
+    <circle cx="32" cy="24" r="16" fill="#fcc4d8"/>
+    <path d="M16.8 21.4c1.1-8 6.9-12.4 15.2-12.4s14.1 4.4 15.2 12.4" fill="none" stroke="#d9748f" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="12.2" y="19.6" width="6.6" height="12.4" rx="3.3" fill="#e98aa8"/>
+    <rect x="45.2" y="19.6" width="6.6" height="12.4" rx="3.3" fill="#e98aa8"/>
+    <path d="M15.6 30.4c0 5.4 3.2 8 7.6 8.6" fill="none" stroke="#d9748f" stroke-width="1.8" stroke-linecap="round"/>
+    ${FACE_EYES(25.8,38.2,23.6,'#5b2b3b')}
+    <path d="M29.4 30q2.6 2.2 5.2 0" stroke="#b8536f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="20.8" cy="27.8" r="2.6" fill="#fff" opacity=".5"/>
+    <circle cx="43.2" cy="27.8" r="2.6" fill="#fff" opacity=".5"/>
+  </svg>`,
+
+  vooy2: `<svg class="char" viewBox="0 0 64 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="32" cy="73" rx="17" ry="4.4" fill="#1f4a7a" opacity=".13"/>
+    <path d="M32 34.5c11.6 0 19.6 8.2 19.6 19.2 0 10.3-8.4 17.3-19.6 17.3S12.4 64 12.4 53.7c0-11 8-19.2 19.6-19.2z" fill="#8ec9f2"/>
+    <ellipse cx="11.6" cy="52" rx="4.4" ry="7" fill="#aedffb" transform="rotate(-20 11.6 52)"/>
+    <ellipse cx="52.4" cy="52" rx="4.4" ry="7" fill="#aedffb" transform="rotate(20 52.4 52)"/>
+    <circle cx="32" cy="55" r="8.6" fill="none" stroke="#4a9fd8" stroke-width="4"/>
+    <circle cx="32" cy="24" r="16" fill="#b9e1fb"/>
+    <path d="M16.6 28.6c-.4-9.4 6.2-16.2 15.4-16.2s15.8 6.8 15.4 16.2" fill="none" stroke="#74b9e6" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M45.4 9.8c-4.6-3.6-9.2-1.6-9.2 2.4s4.6 5.4 9.2 1.8z" fill="#ffd0e0"/>
+    <path d="M45.4 9.8c4.6-3.6 9.2-1.6 9.2 2.4s-4.6 5.4-9.2 1.8z" fill="#ffd0e0"/>
+    <circle cx="45.4" cy="11.8" r="2.3" fill="#f7a8c4"/>
+    <path d="M54.6 26.4l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5z" fill="#ffe08a" opacity=".95"/>
+    ${FACE_EYES(25.8,38.2,23.6,'#1f4868')}
+    <path d="M29.4 30q2.6 2.2 5.2 0" stroke="#3d86b8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="20.8" cy="27.8" r="2.6" fill="#ffb3c7" opacity=".55"/>
+    <circle cx="43.2" cy="27.8" r="2.6" fill="#ffb3c7" opacity=".55"/>
+  </svg>`
+};
+
+/* ── DOM ────────────────────────────────────────────── */
+const $  = s => document.querySelector(s);
+const avatarsEl   = $('#avatars');
+const agentCardsEl= $('#agentCards');
+const messagesEl  = $('#messages');
+const msgInput    = $('#msgInput');
+const sendBtn     = $('#sendBtn');
+const authorSel   = $('#authorSel');
+const connEl      = $('#conn');
+const connText    = $('#connText');
+const bannerEl    = $('#banner');
+const toastEl     = $('#toast');
+const mapWrap     = $('#mapWrap');
+const msgCountEl  = $('#msgCount');
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+/* ── 상태 저장소 ────────────────────────────────────── */
+const state = { agents:{}, messages:{}, duties:{}, earnings:{}, worklogs:{}, connected:false, dutyEdit:null };
+
+function agentOf(id){
+  const base = { name:PEOPLE[id].name, role:PEOPLE[id].role, room:'work', status:'대기 중', report:'', task:'', updatedAt:0 };
+  return Object.assign(base, state.agents[id] || {});
+}
+
+/* ── 맵 크기 → 아바타 스케일 ────────────────────────── */
+function syncScale(){
+  const w = mapWrap.clientWidth || 1000;
+  mapWrap.style.setProperty('--w', w);
+}
+if (window.ResizeObserver){
+  new ResizeObserver(syncScale).observe(mapWrap);
+}
+window.addEventListener('resize', syncScale);
+syncScale();
+
+/* ── 아바타 렌더 ────────────────────────────────────── */
+const avatarNodes = {};
+function buildAvatars(){
+  ORDER.forEach(id => {
+    const person = PEOPLE[id];
+    const a = el('div', 'avatar');
+    a.dataset.id = id;
+    a.setAttribute('role','button');
+    a.tabIndex = 0;
+    a.setAttribute('aria-label', `${person.name} 상태 보기`);
+
+    const bubble = el('div', 'bubble');
+    const svgWrap = el('div');
+    svgWrap.innerHTML = AVATAR_SVG[person.kind];
+    const tag = el('div', `tag ${person.tagCls}`, person.name);
+
+    a.append(bubble, svgWrap.firstElementChild, tag);
+    a.addEventListener('click', () => focusAgent(id));
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusAgent(id); } });
+    avatarsEl.append(a);
+    avatarNodes[id] = { node:a, bubble, tag };
+  });
+}
+
+function placeAvatar(id, animate){
+  const a = agentOf(id);
+  const zone = POS[a.room] ? a.room : 'work';
+  const [bx, by] = POS[zone][id];
+  const [nx, ny] = NUDGE[id] || [0,0];
+  const { node, bubble } = avatarNodes[id];
+
+  const left = bx + nx, top = by + ny;
+  const moved = node.style.left !== left + '%' || node.style.top !== top + '%';
+  node.style.left = left + '%';
+  node.style.top  = top + '%';
+
+  if (moved && animate !== false){
+    node.classList.add('walking');
+    clearTimeout(node._walkT);
+    node._walkT = setTimeout(() => node.classList.remove('walking'), 1000);
+  }
+
+  const st = displayStatus(a.status) || '대기 중';
+  bubble.textContent = st;
+  bubble.className = 'bubble on ' + statusClass(st);
+  node.title = `${a.name} · ${st} · ${ZONES[zone]}`;
+}
+
+/* ── 상태 카드 렌더 ─────────────────────────────────── */
+const cardNodes = {};
+function buildCards(){
+  ORDER.forEach(id => {
+    const p = PEOPLE[id];
+    const card = el('div', 'agent-card');
+    card.dataset.id = id;
+    card.style.setProperty('--c', p.color);
+
+    const top = el('div', 'agent-top');
+    top.append(el('span', 'agent-name', p.name), el('span', 'role', p.role));
+    const chip = el('span', 'chip', '—');
+    top.append(chip);
+
+    const report = el('p', 'report', '아직 보고가 없어요');
+    const meta = el('div', 'meta');
+    const metaZone = el('span', null, '');
+    const dot1 = el('span','dot'), dot2 = el('span','dot');
+    const metaTime = el('span', null, '');
+    meta.append(metaZone, dot1, metaTime, dot2, el('span', null, '실시간'));
+
+    const ctlRow = el('div', 'ctl-row');
+    const roomSel = el('select'); roomSel.setAttribute('aria-label', `${p.name} 위치`);
+    Object.entries(ZONES).forEach(([k,v]) => {
+      const o = el('option', null, v); o.value = k; roomSel.append(o);
+    });
+    const statusSel = el('select'); statusSel.setAttribute('aria-label', `${p.name} 상태`);
+    STATUSES.forEach(s => { const o = el('option', null, s); o.value = s; statusSel.append(o); });
+    const applyBtn = el('button', 'mini-btn', '적용'); applyBtn.type = 'button';
+    ctlRow.append(roomSel, statusSel, applyBtn);
+
+    card.append(top, report, meta, ctlRow);
+
+    if (id !== 'hansol'){
+      const taskRow = el('div', 'task-row');
+      const taskInput = el('input');
+      taskInput.type = 'text';
+      taskInput.placeholder = `${p.name}에게 업무 지시`;
+      taskInput.setAttribute('aria-label', `${p.name}에게 업무 지시`);
+      const sendTask = el('button', 'mini-btn primary', '지시'); sendTask.type = 'button';
+      taskRow.append(taskInput, sendTask);
+      card.append(taskRow);
+
+      const runTask = () => {
+        const text = taskInput.value.trim();
+        if (!text) { taskInput.focus(); return; }
+        sendInstruction(id, text);
+        taskInput.value = '';
+      };
+      sendTask.addEventListener('click', runTask);
+      taskInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); runTask(); } });
+    }
+
+    // 상태 변경: '회의 중' ↔ 방 자동 맞춤
+    statusSel.addEventListener('change', () => {
+      const v = statusSel.value;
+      if (v === '회의 중') roomSel.value = 'meeting';
+      else if (roomSel.value === 'meeting' && (v === '작업 중' || v === '대기 중')) roomSel.value = 'work';
+    });
+    applyBtn.addEventListener('click', () => applyStatus(id, roomSel.value, statusSel.value));
+
+    agentCardsEl.append(card);
+    cardNodes[id] = { card, chip, report, metaZone, metaTime, roomSel, statusSel };
+  });
+}
+
+function renderCards(){
+  ORDER.forEach(id => {
+    const a = agentOf(id);
+    const n = cardNodes[id];
+    const st = displayStatus(a.status) || '대기 중';
+    n.chip.textContent = st;
+    n.chip.className = 'chip ' + statusClass(st);
+    n.report.textContent = a.report?.trim() || (id === 'hansol' ? '대표석에서 보고를 기다리는 중' : '아직 보고가 없어요');
+    n.metaZone.textContent = ZONES[a.room] || '작업실';
+    n.metaTime.textContent = a.updatedAt ? relTime(a.updatedAt) : '기록 없음';
+    if (document.activeElement !== n.roomSel)   n.roomSel.value = POS[a.room] ? a.room : 'work';
+    if (document.activeElement !== n.statusSel) n.statusSel.value = STATUSES.includes(st) ? st : '대기 중';
+  });
+}
+
+function relTime(ts){
+  if (!ts) return '기록 없음';
+  const diff = Date.now() - ts;
+  if (diff < 60e3) return '방금 전';
+  if (diff < 3600e3) return Math.floor(diff/60e3) + '분 전';
+  if (diff < 86400e3) return Math.floor(diff/3600e3) + '시간 전';
+  const d = new Date(ts);
+  return `${d.getMonth()+1}월 ${d.getDate()}일`;
+}
+
+function focusAgent(id){
+  const n = cardNodes[id];
+  if (!n) return;
+  n.card.scrollIntoView({ behavior:'smooth', block:'center' });
+  Object.values(avatarNodes).forEach(x => x.node.classList.remove('focus'));
+  avatarNodes[id].node.classList.add('focus');
+  n.card.classList.add('flash');
+  setTimeout(() => n.card.classList.remove('flash'), 1600);
+}
+
+/* ── Firebase ───────────────────────────────────────── */
+let db = null, fb = null;
+function showBanner(html){
+  bannerEl.innerHTML = html;
+  bannerEl.classList.add('show');
+}
+function hideBanner(){ bannerEl.classList.remove('show'); }
+
+async function initFirebase(){
+  const appMod  = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const dbMod   = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
+  fb = { ...dbMod };
+  const app = appMod.initializeApp(firebaseConfig);
+  db = dbMod.getDatabase(app);
+
+  // 연결 상태
+  try {
+    dbMod.onValue(dbMod.ref(db, '.info/connected'), snap => {
+      const on = snap.val() === true;
+      state.connected = on;
+      connEl.className = 'conn ' + (on ? 'on' : 'off');
+      connText.textContent = on ? '실시간 연결됨' : '연결 끊김';
+    }, () => {});
+  } catch(e){ /* .info가 막혀도 치명적이지 않음 */ }
+
+  // 에이전트 상태
+  dbMod.onValue(dbMod.ref(db, `${ROOT}/agents`), snap => {
+    state.agents = snap.val() || {};
+    renderAll();
+    hideBanner();
+  }, err => {
+    connEl.className = 'conn off'; connText.textContent = '읽기 실패';
+    showBanner('<b>DB를 읽을 수 없어요.</b> 방 ID가 맞는지, 보안 규칙이 열려 있는지 확인해 주세요.<br><span style="opacity:.75">' + err.message + '</span>');
+  });
+
+  // 메시지
+  dbMod.onValue(dbMod.ref(db, `${ROOT}/messages`), snap => {
+    state.messages = snap.val() || {};
+    renderMessages();
+  }, err => {
+    showBanner('<b>메시지를 읽을 수 없어요.</b> 보안 규칙을 확인해 주세요.<br><span style="opacity:.75">' + err.message + '</span>');
+  });
+
+  // 업무분장
+  dbMod.onValue(dbMod.ref(db, `${ROOT}/duties`), snap => {
+    state.duties = snap.val() || {};
+    renderDuties();
+  }, err => {
+    const ul = document.getElementById('dutyList-ainoye');
+    if (ul) ul.replaceChildren(el('li', 'duty-empty', '업무분장을 읽을 수 없어요: ' + err.message));
+  });
+
+  // 업무 일지
+  dbMod.onValue(dbMod.ref(db, `${ROOT}/worklogs`), snap => {
+    state.worklogs = snap.val() || {};
+    renderWorklogs();
+  }, err => {
+    const box = document.getElementById('wlList');
+    if (box) box.replaceChildren(el('div', 'empty-mini', '업무 일지를 읽을 수 없어요: ' + err.message));
+  });
+
+  // 수익 기록
+  dbMod.onValue(dbMod.ref(db, `${ROOT}/earnings`), snap => {
+    state.earnings = snap.val() || {};
+    renderEarnings();
+  }, err => {
+    const box = document.getElementById('moneyDays');
+    if (box) box.replaceChildren(el('div', 'empty-mini', '수익 기록을 읽을 수 없어요: ' + err.message));
+  });
+
+  // 메타(방 이름 등)
+  dbMod.onValue(dbMod.ref(db, `${ROOT}/meta`), snap => {
+    const m = snap.val();
+    if (m && m.name) document.title = `${m.name} · 피클`;
+  }, () => {});
+}
+
+function renderAll(){
+  ORDER.forEach(id => { placeAvatar(id); });
+  renderCards();
+}
+
+/* ════════════════════════════════════════════════════════
+   업무분장 · 수익 대시보드
+   ════════════════════════════════════════════════════════ */
+const DUTY_META = {
+  ainoye:      { name:'Ai노예',  role:'실무 총괄',    color:'#8b6df0' },
+  jiyeongsol2: { name:'지영솔2', role:'설문·채널',   color:'#3ec9ab' },
+  vooy:        { name:'vooy',   role:'역할 배정 전', color:'#e8849f' },
+  vooy2:       { name:'부이2',  role:'역할 배정 전', color:'#5aa9e6' }
+};
+const AGENT_LABEL = { ainoye:'Ai노예', jiyeongsol2:'지영솔2', vooy:'vooy', vooy2:'부이2', both:'공동', hansol:'한솔' };
+const AGENT_CHIP = {
+  ainoye:     'background:#f4f0ff;color:#5f43c9;border-color:#e5dcfd',
+  jiyeongsol2:'background:#eafaf5;color:#1f7a63;border-color:#c6f0e3',
+  vooy:       'background:#fdf2f6;color:#a8395c;border-color:#f8d7e2',
+  vooy2:      'background:#eef8ff;color:#1f6fa8;border-color:#cfe6f8',
+  both:       'background:#fffaf0;color:#9a6212;border-color:#f6dcae',
+  hansol:     'background:#f4f6ff;color:#39476b;border-color:#dfe5f7'
+};
+
+const pad2 = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const wonN = n => (Number(n) || 0).toLocaleString('ko-KR');
+
+function dateLabel(ds){
+  const [y, m, d] = String(ds).split('-').map(Number);
+  if (!y || !m || !d) return String(ds);
+  const dt = new Date(y, m - 1, d);
+  const wd = '일월화수목금토'[dt.getDay()];
+  const prefix = (y === new Date().getFullYear()) ? '' : `${y}년 `;
+  return `${prefix}${m}월 ${d}일 (${wd})`;
+}
+function monthLabel(ym){
+  const [y, m] = String(ym).split('-');
+  return `${y}.${m}`;
+}
+
+function textField(value, placeholder){
+  const i = document.createElement('input');
+  i.type = 'text';
+  i.value = value == null ? '' : value;
+  i.placeholder = placeholder;
+  return i;
+}
+
+/* ── 업무분장 ──────────────────────────────────────── */
+function dutyItems(agentId){
+  const items = (state.duties[agentId] && state.duties[agentId].items) || {};
+  return Object.entries(items)
+    .map(([key, v]) => Object.assign({ key }, v))
+    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.when || '').localeCompare(String(b.when || '')));
+}
+
+function renderDuties(){
+  Object.keys(DUTY_META).forEach(agentId => {
+    const ul = document.getElementById('dutyList-' + agentId);
+    if (!ul) return;
+    // 카드 머리(이름·역할·색)는 DB의 duties/{id} 값을 우선 사용해 표와 실제 설정이 어긋나지 않게 함
+    const meta = Object.assign({}, DUTY_META[agentId], state.duties[agentId] || {});
+    const card = document.querySelector(`.duty-card[data-agent="${agentId}"]`);
+    if (card){
+      const nm = card.querySelector('.duty-name');
+      if (nm && meta.name) nm.textContent = meta.name;
+      const rl = card.querySelector('.duty-role');
+      if (rl && meta.role) rl.textContent = meta.role;
+      const dt = card.querySelector('.duty-dot');
+      if (dt && meta.color) dt.style.background = meta.color;
+    }
+    const items = dutyItems(agentId);
+    const cnt = document.getElementById('dutyCount-' + agentId);
+    if (cnt) cnt.textContent = items.length + '건';
+    ul.replaceChildren();
+    if (!items.length){
+      ul.append(el('li', 'duty-empty', '아직 등록된 업무가 없어요. 아래에서 추가해 보세요.'));
+      return;
+    }
+    const editingKey = (state.dutyEdit && state.dutyEdit.agent === agentId) ? state.dutyEdit.key : null;
+    items.forEach(it => ul.append(dutyLi(agentId, it, it.key === editingKey)));
+  });
+  renderGlance();
+}
+
+function dutyLi(agentId, it, editing){
+  const li = el('li', 'duty-item' + (editing ? ' editing' : ''));
+
+  if (editing){
+    const f = el('form', 'duty-edit');
+    const title = textField(it.title, '업무');
+    const when = textField(it.when, '시간 (예: 매일 10:30)');
+    const memo = textField(it.memo, '메모');
+    const row = el('div', 'row');
+    const save = el('button', 'mini-btn primary', '저장'); save.type = 'submit';
+    const cancel = el('button', 'mini-btn', '취소'); cancel.type = 'button';
+    cancel.addEventListener('click', () => { state.dutyEdit = null; renderDuties(); });
+    row.append(save, cancel);
+    f.append(title, when, memo, row);
+    f.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const t = title.value.trim();
+      if (!t) { title.focus(); return; }
+      save.disabled = true;
+      const ok = await saveDuty(agentId, it.key, {
+        title: t,
+        when: when.value.trim() || '상시',
+        memo: memo.value.trim()
+      });
+      save.disabled = false;
+      if (ok) { state.dutyEdit = null; renderDuties(); }
+    });
+    li.append(f);
+    requestAnimationFrame(() => title.focus());
+    return li;
+  }
+
+  const when = el('span', 'duty-when', it.when || '상시');
+  const body = el('div', 'duty-body');
+  body.append(el('div', 'duty-title', it.title || '(제목 없음)'));
+  if (it.memo) body.append(el('div', 'duty-memo', it.memo));
+
+  const act = el('div', 'duty-act');
+  const editBtn = el('button', 'icon-btn', '✎');
+  editBtn.type = 'button'; editBtn.title = '수정';
+  editBtn.setAttribute('aria-label', `${it.title || '업무'} 수정`);
+  editBtn.addEventListener('click', () => { state.dutyEdit = { agent: agentId, key: it.key }; renderDuties(); });
+  const delBtn = el('button', 'icon-btn del', '✕');
+  delBtn.type = 'button'; delBtn.title = '삭제';
+  delBtn.setAttribute('aria-label', `${it.title || '업무'} 삭제`);
+  delBtn.addEventListener('click', () => removeDuty(agentId, it));
+  act.append(editBtn, delBtn);
+
+  li.append(when, body, act);
+  return li;
+}
+
+async function saveDuty(agentId, key, patch){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return false; }
+  try {
+    await fb.update(fb.ref(db, `${ROOT}/duties/${agentId}/items/${key}`),
+      Object.assign({}, patch, { updatedAt: Date.now(), updatedBy: 'hansol' }));
+    toast('업무분장을 수정했어요');
+    return true;
+  } catch(e){
+    toast('수정하지 못했어요: ' + e.message);
+    return false;
+  }
+}
+
+async function addDuty(agentId, data){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return false; }
+  const meta = Object.assign({}, DUTY_META[agentId], state.duties[agentId] || {});
+  const nextOrder = dutyItems(agentId).reduce((m, it) => Math.max(m, Number(it.order) || 0), 0) + 1;
+  try {
+    await fb.update(fb.ref(db, `${ROOT}/duties/${agentId}`),
+      { name: meta.name, role: meta.role, color: meta.color });
+    await fb.push(fb.ref(db, `${ROOT}/duties/${agentId}/items`), {
+      title: data.title,
+      when: data.when || '상시',
+      memo: data.memo || '',
+      order: nextOrder,
+      createdAt: Date.now(),
+      createdBy: 'hansol'
+    });
+    toast('업무를 추가했어요');
+    return true;
+  } catch(e){
+    toast('추가하지 못했어요: ' + e.message);
+    return false;
+  }
+}
+
+async function removeDuty(agentId, it){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  if (!confirm(`"${it.title || '업무'}" 항목을 업무분장에서 삭제할까요?`)) return;
+  try {
+    await fb.remove(fb.ref(db, `${ROOT}/duties/${agentId}/items/${it.key}`));
+    if (state.dutyEdit && state.dutyEdit.key === it.key) state.dutyEdit = null;
+    toast('삭제했어요');
+  } catch(e){
+    toast('삭제하지 못했어요: ' + e.message);
+  }
+}
+
+/* ── 수익 대시보드 ─────────────────────────────────── */
+let moneyFilter = 'all';
+const EARN_AGENTS = ['ainoye','jiyeongsol2','vooy','vooy2','both'];
+const AGENT_COLOR = { ainoye:'#8b6df0', jiyeongsol2:'#3ec9ab', vooy:'#e8849f', vooy2:'#5aa9e6', both:'#f0a03a' };
+
+function earningsList(){
+  return Object.entries(state.earnings || {})
+    .map(([key, v]) => Object.assign({ key }, v))
+    .filter(e => e && e.date)
+    .map(e => Object.assign(e, { amount: Number(e.amount) || 0, date: String(e.date) }))
+    .sort((a, b) => b.date.localeCompare(a.date) || (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+}
+
+function moneyTile(label, value, sub, hl){
+  const t = el('div', 'money-tile' + (hl ? ' hl' : ''));
+  t.append(el('div', 'lab', label), el('div', 'val', value), el('div', 'sub', sub));
+  return t;
+}
+
+function renderMoneyAgents(){
+  const box = document.getElementById('moneyAgents');
+  if (!box) return;
+  const list = earningsList();
+  const defs = [{ id:'all', label:'전체', color:'#8b6df0' }]
+    .concat(EARN_AGENTS.map(id => ({ id, label: AGENT_LABEL[id] || id, color: AGENT_COLOR[id] })));
+  box.replaceChildren(...defs.map(d => {
+    const arr = d.id === 'all' ? list : list.filter(e => (e.agent || '') === d.id);
+    const sum = arr.reduce((s, e) => s + e.amount, 0);
+    const b = el('button', 'sp-chip' + (moneyFilter === d.id ? ' on' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', moneyFilter === d.id ? 'true' : 'false');
+    const dot = el('i', 'd');
+    dot.style.background = d.color;
+    b.append(dot, el('b', null, d.label), el('span', null, `${wonN(sum)}원 · ${arr.length}건`));
+    b.addEventListener('click', () => { moneyFilter = d.id; renderEarnings(); });
+    return b;
+  }));
+}
+
+function renderEarnings(){
+  const list = earningsList();
+  const shown = moneyFilter === 'all' ? list : list.filter(e => (e.agent || '') === moneyFilter);
+  const today = ymd(new Date());
+  const thisMonth = today.slice(0, 7);
+  const tot = arr => arr.reduce((s, e) => s + e.amount, 0);
+  const todayList = list.filter(e => e.date === today);
+  const monthList = list.filter(e => e.date.slice(0, 7) === thisMonth);
+
+  const tiles = document.getElementById('moneyTiles');
+  if (tiles){
+    tiles.replaceChildren(
+      moneyTile('오늘 수익', wonN(tot(todayList)) + '원', `${todayList.length}건 · ${dateLabel(today)}`, true),
+      moneyTile('이번 달', wonN(tot(monthList)) + '원', `${monthList.length}건 · ${Number(thisMonth.slice(5))}월`),
+      moneyTile('누적', wonN(tot(list)) + '원', `${list.length}건 전체`)
+    );
+  }
+
+  renderMoneyAgents();
+
+  const monthsBox = document.getElementById('moneyMonths');
+  if (monthsBox){
+    const byMonth = new Map();
+    list.forEach(e => {
+      const m = e.date.slice(0, 7);
+      byMonth.set(m, (byMonth.get(m) || 0) + e.amount);
+    });
+    monthsBox.replaceChildren();
+    if (!byMonth.size){
+      monthsBox.append(el('div', 'empty-mini', '아직 월별 기록이 없어요'));
+    } else {
+      const max = Math.max(...[...byMonth.values()].map(Math.abs), 1);
+      [...byMonth.entries()].sort((a, b) => b[0].localeCompare(a[0])).forEach(([m, v]) => {
+        const row = el('div', 'month-row');
+        const bar = el('div', 'month-bar');
+        const fill = el('i');
+        fill.style.width = Math.max(6, Math.round(Math.abs(v) / max * 100)) + '%';
+        bar.append(fill);
+        row.append(el('span', 'month-lab', monthLabel(m)), bar, el('span', 'month-amt', wonN(v) + '원'));
+        monthsBox.append(row);
+      });
+    }
+  }
+
+  const daysBox = document.getElementById('moneyDays');
+  if (daysBox){
+    daysBox.replaceChildren();
+    if (!shown.length){
+      daysBox.append(el('div', 'empty-mini', moneyFilter === 'all'
+        ? '아직 수익 기록이 없어요.\n아래 입력창에서 첫 항목을 추가해 보세요.'
+        : `${AGENT_LABEL[moneyFilter] || moneyFilter} 담당 기록이 아직 없어요.`));
+    } else {
+      const groups = [];
+      shown.forEach(e => {
+        let g = groups[groups.length - 1];
+        if (!g || g.date !== e.date){ g = { date: e.date, items: [] }; groups.push(g); }
+        g.items.push(e);
+      });
+      groups.forEach(g => {
+        const box = el('div', 'daygroup');
+        const head = el('div', 'daygroup-head');
+        if (g.date === today) head.append(el('span', 'today-chip', '오늘'));
+        head.append(el('span', 'd', dateLabel(g.date)), el('span', 'sum', '+' + wonN(tot(g.items)) + '원'));
+        box.append(head);
+        g.items.forEach(e => {
+          const row = el('div', 'erow');
+          const who = el('span', 'who', AGENT_LABEL[e.agent] || '기타');
+          who.setAttribute('style', AGENT_CHIP[e.agent] || AGENT_CHIP.hansol);
+          const amt = el('span', 'amt', '+' + wonN(e.amount) + '원');
+          const del = el('button', 'icon-btn del', '✕');
+          del.type = 'button'; del.title = '삭제';
+          del.setAttribute('aria-label', `${e.source || '수익'} ${wonN(e.amount)}원 삭제`);
+          del.addEventListener('click', () => removeEarning(e));
+          row.append(el('span', 'src', e.source || '메모 없음'), who, amt, del);
+          box.append(row);
+        });
+        daysBox.append(box);
+      });
+    }
+  }
+  renderGlance();
+}
+
+async function removeEarning(e){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  if (!confirm(`${dateLabel(e.date)} ${wonN(e.amount)}원 (${e.source || '메모 없음'}) 항목을 삭제할까요?`)) return;
+  try {
+    await fb.remove(fb.ref(db, `${ROOT}/earnings/${e.key}`));
+    toast('삭제했어요');
+  } catch(err){
+    toast('삭제하지 못했어요: ' + err.message);
+  }
+}
+
+/* ── 업무 일지 ───────────────────────────────────── */
+let wlFilter = 'all';
+const WL_AGENTS = ['jiyeongsol2','ainoye','vooy','vooy2','hansol'];
+const WL_STATUS_CLS = { '완료':'done', '진행중':'doing', '대기':'wait' };
+
+function worklogList(){
+  return Object.entries(state.worklogs || {})
+    .map(([key, v]) => Object.assign({ key }, v))
+    .filter(w => w && (w.title || w.detail))
+    .map(w => Object.assign(w, { ts: Number(w.ts) || Number(w.createdAt) || 0 }))
+    .sort((a, b) => b.ts - a.ts);
+}
+
+function wlTime(ts){
+  if (!ts) return '';
+  const d = new Date(ts);
+  return `${pad2(d.getMonth()+1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function wlDayKey(ts){ return ymd(new Date(ts || Date.now())); }
+
+function renderWlAgents(list){
+  const box = document.getElementById('wlAgents');
+  if (!box) return;
+  const defs = [{ id:'all', label:'전체', color:'#8b6df0' }]
+    .concat(WL_AGENTS.map(id => ({ id, label: AGENT_LABEL[id] || id, color: AGENT_COLOR[id] || '#98a0bb' })));
+  box.replaceChildren(...defs.map(d => {
+    const arr = d.id === 'all' ? list : list.filter(w => (w.agentId || '') === d.id);
+    const done = arr.filter(w => (w.status || '완료') === '완료').length;
+    const b = el('button', 'sp-chip' + (wlFilter === d.id ? ' on' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', wlFilter === d.id ? 'true' : 'false');
+    const dot = el('i', 'd');
+    dot.style.background = d.color;
+    b.append(dot, el('b', null, d.label), el('span', null, `${arr.length}건 · 완료 ${done}`));
+    b.addEventListener('click', () => { wlFilter = d.id; renderWorklogs(); });
+    return b;
+  }));
+}
+
+function wlRow(w){
+  const row = el('div', 'wlrow');
+  const main = el('div', 'wl-main');
+  const head = el('div', 'wl-head');
+
+  const who = el('span', 'wl-who', AGENT_LABEL[w.agentId] || w.agentName || '기타');
+  who.setAttribute('style', AGENT_CHIP[w.agentId] || AGENT_CHIP.hansol);
+  const st = w.status || '완료';
+  head.append(
+    who,
+    el('span', 'wl-cat', w.category || '기타'),
+    el('span', 'wl-status ' + (WL_STATUS_CLS[st] || 'done'), st)
+  );
+
+  main.append(head, el('div', 'wl-title', w.title || '(제목 없음)'));
+  if (w.detail) main.append(el('div', 'wl-detail', w.detail));
+
+  const side = el('div', 'wl-side');
+  side.append(el('span', 'wl-time', wlTime(w.ts)));
+
+  const act = el('div', 'wl-act');
+  if (st !== '완료'){
+    const doneBtn = el('button', 'wl-done-btn', '완료 표시');
+    doneBtn.type = 'button';
+    doneBtn.title = '완료로 바꾸기';
+    doneBtn.setAttribute('aria-label', `${w.title || '업무'} 완료로 표시`);
+    doneBtn.addEventListener('click', () => setWorklogStatus(w, '완료'));
+    act.append(doneBtn);
+  }
+  const delBtn = el('button', 'icon-btn del', '✕');
+  delBtn.type = 'button';
+  delBtn.title = '삭제';
+  delBtn.setAttribute('aria-label', `${w.title || '업무'} 삭제`);
+  delBtn.addEventListener('click', () => removeWorklog(w));
+  act.append(delBtn);
+  side.append(act);
+
+  row.append(main, side);
+  return row;
+}
+
+function renderWorklogs(){
+  const list = worklogList();
+  const today = ymd(new Date());
+  const doneToday = list.filter(w => (w.status || '완료') === '완료' && wlDayKey(w.ts) === today).length;
+  const doing = list.filter(w => w.status === '진행중').length;
+  const waiting = list.filter(w => w.status === '대기').length;
+
+  const tiles = document.getElementById('wlTiles');
+  if (tiles){
+    tiles.replaceChildren(
+      moneyTile('오늘 완료', doneToday + '건', dateLabel(today), true),
+      moneyTile('진행 중', doing + '건', '처리 중인 업무'),
+      moneyTile('대기', waiting + '건', '아직 시작 전'),
+      moneyTile('전체', list.length + '건', '기록된 업무 일지')
+    );
+  }
+
+  renderWlAgents(list);
+
+  const stSel = document.getElementById('wlStatus');
+  const sortSel = document.getElementById('wlSort');
+  const searchEl = document.getElementById('wlSearch');
+  const st = stSel ? stSel.value : 'all';
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+  let shown = list.filter(w => (wlFilter === 'all' || (w.agentId || '') === wlFilter));
+  if (st !== 'all') shown = shown.filter(w => (w.status || '완료') === st);
+  if (q) shown = shown.filter(w =>
+    [w.title, w.detail, w.category, AGENT_LABEL[w.agentId], w.agentName]
+      .filter(Boolean).join(' ').toLowerCase().includes(q));
+  if (sortSel && sortSel.value === 'old') shown = shown.slice().sort((a, b) => a.ts - b.ts);
+
+  const box = document.getElementById('wlList');
+  if (box){
+    box.replaceChildren();
+    if (!shown.length){
+      box.append(el('div', 'empty-mini', list.length
+        ? '조건에 맞는 업무 일지가 없어요.'
+        : '아직 기록된 업무 일지가 없어요.\n아래 입력창에서 첫 기록을 남겨 보세요.'));
+    } else {
+      const groups = [];
+      shown.forEach(w => {
+        const day = wlDayKey(w.ts);
+        let g = groups[groups.length - 1];
+        if (!g || g.day !== day){ g = { day, items: [] }; groups.push(g); }
+        g.items.push(w);
+      });
+      groups.forEach(g => {
+        const grp = el('div', 'daygroup');
+        const head = el('div', 'daygroup-head');
+        if (g.day === today) head.append(el('span', 'today-chip', '오늘'));
+        const doneN = g.items.filter(w => (w.status || '완료') === '완료').length;
+        head.append(
+          el('span', 'd', dateLabel(g.day)),
+          el('span', 'sum', `${doneN}/${g.items.length}건 완료`)
+        );
+        grp.append(head);
+        g.items.forEach(w => grp.append(wlRow(w)));
+        box.append(grp);
+      });
+    }
+  }
+  renderGlance();
+}
+
+async function setWorklogStatus(w, status){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  try {
+    await fb.update(fb.ref(db, `${ROOT}/worklogs/${w.key}`), {
+      status, completedAt: status === '완료' ? Date.now() : null, updatedAt: Date.now()
+    });
+    toast(`"${w.title || '업무'}" → ${status}`);
+  } catch(e){
+    toast('상태를 바꾸지 못했어요: ' + e.message);
+  }
+}
+
+async function removeWorklog(w){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  if (!confirm(`"${w.title || '업무'}" 일지 항목을 삭제할까요?`)) return;
+  try {
+    await fb.remove(fb.ref(db, `${ROOT}/worklogs/${w.key}`));
+    toast('삭제했어요');
+  } catch(e){
+    toast('삭제하지 못했어요: ' + e.message);
+  }
+}
+
+/* ── 요약 스트립 · 탭 배지 ─────────────────────────── */
+function renderGlance(){
+  const today = ymd(new Date());
+  const list = earningsList();
+  const tSum = list.filter(e => e.date === today).reduce((s, e) => s + e.amount, 0);
+  const mSum = list.filter(e => e.date.slice(0, 7) === today.slice(0, 7)).reduce((s, e) => s + e.amount, 0);
+
+  const gd = document.getElementById('glanceDutyText');
+  if (gd) gd.textContent = Object.keys(DUTY_META).map(k => `${DUTY_META[k].name} ${dutyItems(k).length}`).join(' · ') + '건';
+  const gm = document.getElementById('glanceMoneyText');
+  if (gm) gm.textContent = `오늘 ${wonN(tSum)}원 · 이번 달 ${wonN(mSum)}원`;
+  const td = document.getElementById('tabDutyCount');
+  if (td) td.textContent = Object.keys(DUTY_META).reduce((s, k) => s + dutyItems(k).length, 0);
+  const tm = document.getElementById('tabMoneyBadge');
+  if (tm) tm.textContent = wonN(tSum) + '원';
+  const tw = document.getElementById('tabWorklogCount');
+  if (tw) tw.textContent = worklogList().filter(w => (w.status || '완료') === '완료' && wlDayKey(w.ts) === today).length + '건';
+}
+
+/* ── 탭 ──────────────────────────────────────────── */
+const PANELS = ['office', 'duties', 'worklogs', 'earnings'];
+let activePanel = 'office';
+function showPanel(name, opts){
+  if (!PANELS.includes(name)) name = 'office';
+  activePanel = name;
+  document.querySelectorAll('.tabs .tab').forEach(b => {
+    const on = b.dataset.panel === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.panel').forEach(p => { p.hidden = p.dataset.panel !== name; });
+  if (name === 'office') syncScale();
+  if (!(opts && opts.silent)){
+    try { history.replaceState(null, '', '#' + name); } catch(e) {}
+  }
+}
+function initTabs(){
+  document.querySelectorAll('.tabs .tab').forEach(b => {
+    b.addEventListener('click', () => showPanel(b.dataset.panel));
+  });
+  document.querySelectorAll('[data-goto]').forEach(b => {
+    b.addEventListener('click', () => showPanel(b.dataset.goto));
+  });
+  const h = (location.hash || '').replace('#', '');
+  showPanel(PANELS.includes(h) ? h : 'office', { silent: true });
+}
+
+/* ── 입력 폼 연결 ────────────────────────────────── */
+document.querySelectorAll('.duty-form').forEach(form => {
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const agentId = form.dataset.agent;
+    const titleEl = form.querySelector('[name=title]');
+    const whenEl = form.querySelector('[name=when]');
+    const memoEl = form.querySelector('[name=memo]');
+    const btn = form.querySelector('button[type=submit]');
+    const title = titleEl.value.trim();
+    if (!title){ titleEl.focus(); return; }
+    btn.disabled = true;
+    const ok = await addDuty(agentId, { title, when: whenEl.value.trim(), memo: memoEl.value.trim() });
+    btn.disabled = false;
+    if (ok) form.reset();
+  });
+});
+
+const moneyForm = document.getElementById('moneyForm');
+if (moneyForm){
+  const mDate = document.getElementById('mDate');
+  const mAmount = document.getElementById('mAmount');
+  const mSource = document.getElementById('mSource');
+  const mAgent = document.getElementById('mAgent');
+  mDate.value = ymd(new Date());
+
+  moneyForm.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const date = mDate.value;
+    const amount = Number(mAmount.value);
+    const source = mSource.value.trim();
+    const agent = mAgent.value;
+    if (!date) { toast('날짜를 골라 주세요'); mDate.focus(); return; }
+    if (!amount || amount <= 0) { toast('금액을 입력해 주세요'); mAmount.focus(); return; }
+    if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+    const btn = moneyForm.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      await fb.push(fb.ref(db, `${ROOT}/earnings`), {
+        date, amount, source: source || '기타', agent,
+        createdAt: Date.now(), createdBy: 'hansol'
+      });
+      mAmount.value = '';
+      mSource.value = '';
+      toast(`${dateLabel(date)} +${wonN(amount)}원 기록했어요`);
+    } catch(err){
+      toast('기록하지 못했어요: ' + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+const wlForm = document.getElementById('wlForm');
+if (wlForm){
+  const wlStatusSel = document.getElementById('wlStatus');
+  const wlSortSel = document.getElementById('wlSort');
+  const wlSearch = document.getElementById('wlSearch');
+  [wlStatusSel, wlSortSel].forEach(s => s && s.addEventListener('change', renderWorklogs));
+  wlSearch && wlSearch.addEventListener('input', renderWorklogs);
+
+  wlForm.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const agentId = document.getElementById('wlAgent').value;
+    const category = document.getElementById('wlCategory').value;
+    const title = document.getElementById('wlTitle').value.trim();
+    const detail = document.getElementById('wlDetail').value.trim();
+    const status = document.getElementById('wlNewStatus').value;
+    if (!title) { document.getElementById('wlTitle').focus(); return; }
+    if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+    const btn = wlForm.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      const now = Date.now();
+      await fb.push(fb.ref(db, `${ROOT}/worklogs`), {
+        agentId,
+        agentName: AGENT_LABEL[agentId] || agentId,
+        category,
+        title,
+        detail,
+        status,
+        ts: now,
+        completedAt: status === '완료' ? now : null,
+        createdAt: now,
+        createdBy: 'hansol'
+      });
+      document.getElementById('wlTitle').value = '';
+      document.getElementById('wlDetail').value = '';
+      toast('업무 일지에 기록했어요');
+    } catch(err){
+      toast('기록하지 못했어요: ' + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+/* ── 쓰기 ───────────────────────────────────────────── */
+async function applyStatus(id, room, status){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  const patch = {
+    id, name: PEOPLE[id].name, role: PEOPLE[id].role,
+    room, status,
+    updatedAt: Date.now(),
+    updatedBy: 'hansol'
+  };
+  try {
+    await fb.update(fb.ref(db, `${ROOT}/agents/${id}`), patch);
+    toast(`${PEOPLE[id].name} → ${ZONES[room]} · ${status}`);
+  } catch(e){
+    toast('상태를 저장하지 못했어요: ' + e.message);
+  }
+}
+
+const MENTION_TARGET = { 'ai노예':'ainoye', '지영솔2':'jiyeongsol2', '부이2':'vooy2', 'vooy2':'vooy2', 'vooy':'vooy', '전체':'all' };
+function detectTarget(text){
+  const m = text.match(/^\s*@\s*(Ai노예|지영솔2|부이2|vooy2|vooy|전체)/i);
+  return m ? (MENTION_TARGET[m[1].toLowerCase()] || null) : null;
+}
+
+async function postMessage(text, authorId, extra){
+  if (!db) throw new Error('DB에 연결되지 않았어요');
+  const target = detectTarget(text);
+  const payload = Object.assign({
+    authorId,
+    author: PEOPLE[authorId].name,
+    text,
+    target,
+    ts: Date.now()
+  }, extra || {});
+  await fb.push(fb.ref(db, `${ROOT}/messages`), payload);
+}
+
+async function sendInstruction(id, text){
+  const line = text.startsWith('@') ? text : `@${PEOPLE[id].name} ${text}`;
+  try {
+    await postMessage(line, 'hansol');
+    await fb.update(fb.ref(db, `${ROOT}/agents/${id}`), {
+      task: text,
+      status: '작업 중',
+      report: `지시 받음: ${text}`.slice(0, 120),
+      updatedAt: Date.now(),
+      updatedBy: 'hansol'
+    });
+    toast(`${PEOPLE[id].name}에게 지시를 보냈어요`);
+    scrollToBottom(true);
+  } catch(e){
+    toast('지시를 보내지 못했어요: ' + e.message);
+  }
+}
+
+/* ── 채팅 렌더 ──────────────────────────────────────── */
+let renderedKeys = [];
+
+function fmtTime(ts){
+  const d = new Date(ts || Date.now());
+  return d.toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit', hour12:false });
+}
+function dayLabel(ts){
+  const d = new Date(ts);
+  const today = new Date(); const y = new Date(); y.setDate(today.getDate()-1);
+  const same = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  if (same(d, today)) return '오늘';
+  if (same(d, y)) return '어제';
+  return d.toLocaleDateString('ko-KR', { month:'long', day:'numeric', weekday:'short' });
+}
+
+function scrollToBottom(force){
+  if (!force){
+    const near = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 140;
+    if (!near) return;
+  }
+  requestAnimationFrame(() => { messagesEl.scrollTop = messagesEl.scrollHeight; });
+}
+
+const PIC_TEXT = { hansol:'한', ainoye:'ㅇ', jiyeongsol2:'지', vooy:'ㅂ', vooy2:'부' };
+function messageNode(m, prev){
+  const id = m.authorId || 'hansol';
+  const person = PEOPLE[id] || PEOPLE.hansol;
+  const isMe = id === 'hansol';
+  const wrap = el('div', 'msg' + (isMe ? ' me' : ''));
+
+  const grouped = prev && prev.authorId === m.authorId && (m.ts - prev.ts) < 3 * 60e3;
+  if (grouped) wrap.classList.add('grouped');
+
+  const pic = el('div', 'pic');
+  pic.style.background = person.color;
+  pic.textContent = PIC_TEXT[id] || person.name.slice(0,1);
+
+  const body = el('div', 'body');
+  const head = el('div', 'head');
+  head.append(el('span', 'who', m.author || person.name));
+  if (m.target){
+    const t = el('span', 'target' + (m.target === 'all' ? ' all' : ''),
+      '@' + (m.target === 'all' ? '전체' : (PEOPLE[m.target]?.name || m.target)));
+    head.append(t);
+  }
+  head.append(el('span', 'time', fmtTime(m.ts)));
+
+  const text = el('div', 'bubble-text', m.text || '');
+  body.append(head, text);
+  wrap.append(pic, body);
+  return wrap;
+}
+
+function renderMessages(){
+  const list = Object.entries(state.messages)
+    .map(([k,v]) => Object.assign({ _key:k }, v))
+    .sort((a,b) => (a.ts||0) - (b.ts||0));
+
+  msgCountEl.textContent = list.length ? `최근 ${list.length}개` : '';
+
+  const tail = list.slice(-300);
+  const keys = tail.map(m => m._key);
+  const isAppend = keys.length >= renderedKeys.length &&
+    renderedKeys.every((k,i) => keys[i] === k);
+
+  if (!tail.length){
+    messagesEl.replaceChildren();
+    const e = el('div', 'empty');
+    e.innerHTML = '<span class="big">💬</span>아직 대화가 없어요.<br>아래에서 첫 메시지를 보내보세요.';
+    messagesEl.append(e);
+    renderedKeys = [];
+    return;
+  }
+
+  const emptyNode = messagesEl.querySelector('.empty');
+  if (emptyNode) emptyNode.remove();
+
+  let startIdx = 0;
+  if (isAppend){
+    startIdx = renderedKeys.length;
+    if (startIdx === 0) messagesEl.replaceChildren();
+  } else {
+    // 전체 다시 그리기 (날짜 구분선 포함)
+    messagesEl.replaceChildren();
+    startIdx = 0;
+  }
+
+  let lastDay = null;
+  if (startIdx > 0){
+    for (let i = startIdx - 1; i >= 0; i--){
+      if (tail[i] && tail[i].ts){ lastDay = new Date(tail[i].ts).toDateString(); break; }
+    }
+  }
+
+  const frag = document.createDocumentFragment();
+  for (let i = startIdx; i < tail.length; i++){
+    const m = tail[i];
+    const d = new Date(m.ts || Date.now()).toDateString();
+    if (d !== lastDay){
+      frag.append(el('div', 'day', dayLabel(m.ts || Date.now())));
+      lastDay = d;
+    }
+    frag.append(messageNode(m, tail[i-1]));
+  }
+  messagesEl.append(frag);
+  renderedKeys = keys;
+  scrollToBottom(startIdx === 0 || isAppend);
+}
+
+/* ── 전송 ───────────────────────────────────────────── */
+function autoGrow(){
+  msgInput.style.height = 'auto';
+  msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
+}
+msgInput.addEventListener('input', autoGrow);
+
+async function send(){
+  const text = msgInput.value.trim();
+  if (!text) return;
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  sendBtn.disabled = true;
+  try {
+    await postMessage(text, authorSel.value);
+    msgInput.value = '';
+    autoGrow();
+    scrollToBottom(true);
+  } catch(e){
+    toast('전송 실패: ' + e.message);
+  } finally {
+    sendBtn.disabled = false;
+    msgInput.focus();
+  }
+}
+sendBtn.addEventListener('click', send);
+msgInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){
+    e.preventDefault();
+    send();
+  }
+});
+
+/* 멘션 버튼: 커서 위치에 삽입 */
+document.querySelectorAll('.mention').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mention = btn.dataset.mention;
+    const start = msgInput.selectionStart ?? msgInput.value.length;
+    const end = msgInput.selectionEnd ?? msgInput.value.length;
+    const before = msgInput.value.slice(0, start);
+    const after = msgInput.value.slice(end);
+    const needSpace = before.length > 0 && !/\s$/.test(before);
+    const insert = (needSpace ? ' ' : '') + mention + ' ';
+    msgInput.value = before + insert + after;
+    const caret = before.length + insert.length;
+    msgInput.focus();
+    msgInput.setSelectionRange(caret, caret);
+    autoGrow();
+  });
+});
+
+/* ── 방 정보 ────────────────────────────────────────── */
+const dlg = $('#roomDialog');
+$('#roomInfoBtn').addEventListener('click', () => {
+  $('#vPage').textContent = location.href;
+  $('#vDb').textContent   = DB_URL;
+  $('#vRoom').textContent = ROOT;
+  dlg.showModal();
+});
+$('#dlgClose').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+document.querySelectorAll('.copy').forEach(b => {
+  b.addEventListener('click', async () => {
+    const v = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(v); toast('복사했어요'); }
+    catch { toast('복사가 막혀 있어요. 길게 눌러 선택해 주세요'); }
+  });
+});
+
+/* ── 시작 ───────────────────────────────────────────── */
+buildAvatars();
+buildCards();
+renderAll();
+renderMessages();
+initTabs();
+renderDuties();
+renderWorklogs();
+renderEarnings();
+
+initFirebase().catch(err => {
+  connEl.className = 'conn off';
+  connText.textContent = '연결 안 됨';
+  showBanner('<b>Firebase SDK를 불러오지 못했어요.</b> 네트워크나 광고 차단 확장 프로그램을 확인해 주세요.<br><span style="opacity:.75">' + err.message + '</span>');
+});
+
+/* 30초마다 상대 시간 갱신 */
+setInterval(() => { renderCards(); }, 30000);
+</script>
+</body>
+</html>
