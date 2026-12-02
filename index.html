@@ -481,6 +481,65 @@
   .icon-btn:hover{background:#f1ecff;color:var(--accent)}
   .icon-btn.del:hover{background:#fff1ee;color:#d9614a}
 
+  /* ── worklogs (업무 일지) ─────────────────── */
+  .wl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 12px 10px}
+  .wl-bar select,.wl-bar input{
+    border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:12px;
+    background:#fbfaff;color:var(--ink2);font-weight:600;min-width:0;
+  }
+  .wl-bar select{
+    appearance:none;padding-right:22px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c98b4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;
+  }
+  .wl-bar input{flex:1 1 140px}
+  .wl-bar input::placeholder{color:#b6b2c9}
+  .wl-list{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
+  .wlrow{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:10px 11px;border:1px solid var(--line-2);border-radius:14px;
+    background:#fdfcff;transition:border-color .16s,background .16s;
+  }
+  .wlrow:hover{border-color:#e2d8fd;background:#fdfbff}
+  .wl-main{flex:1;min-width:0}
+  .wl-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:3px}
+  .wl-who{font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .wl-cat{
+    font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;white-space:nowrap;
+    background:#f6f4fb;border:1px solid var(--line);color:var(--ink2);
+  }
+  .wl-status{font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .wl-status.done{background:#eefbf4;color:#2c7a55;border-color:#c4ecd8}
+  .wl-status.doing{background:#fff6e6;color:#9a6212;border-color:#f6dcae}
+  .wl-status.wait{background:#eef4ff;color:#4c6a9c;border-color:#d8e2f6}
+  .wl-title{font-size:13px;font-weight:700;line-height:1.42;word-break:break-word}
+  .wl-detail{font-size:11.5px;color:var(--ink2);line-height:1.45;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+  .wl-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+  .wl-time{font-size:10.5px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wl-act{display:flex;gap:2px;align-items:center;opacity:.55;transition:opacity .16s}
+  .wlrow:hover .wl-act,.wlrow:focus-within .wl-act{opacity:1}
+  .wl-done-btn{
+    border:1px solid #c4ecd8;background:#f2fcf7;color:#2c7a55;border-radius:999px;
+    font-size:10.5px;font-weight:800;padding:3px 8px;white-space:nowrap;transition:.15s;
+  }
+  .wl-done-btn:hover{background:#e3f9ee;border-color:#a7e2c4}
+  .wl-form{
+    display:grid;grid-template-columns:106px 120px minmax(0,1fr) 96px auto;gap:7px;
+    padding:11px 12px 12px;border-top:1px solid var(--line-2);background:#fcfbff;
+    border-radius:0 0 var(--radius) var(--radius);
+  }
+  .wl-form input,.wl-form select{
+    border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;
+    background:#fff;min-width:0;width:100%;color:var(--ink);
+  }
+  .wl-form select{
+    appearance:none;padding-right:20px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239c98b4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;
+  }
+  .wl-form input::placeholder{color:#b6b2c9}
+  .wl-form #wlDetail{grid-column:1 / -1}
+
   /* ── dialog / toast ───────────────────────── */
   dialog#roomDialog{
     border:none;border-radius:20px;padding:0;max-width:min(560px,calc(100vw - 24px));
@@ -564,6 +623,20 @@
     .money-form #mAgent{grid-column:1}
     .money-form button[type=submit]{grid-column:2}
   }
+  @media (max-width:760px){
+    .wl-form{grid-template-columns:1fr 1fr 1fr}
+    .wl-form #wlTitle{grid-column:1 / -1}
+    .wl-form #wlDetail{grid-column:1 / -1}
+    .wl-form button[type=submit]{grid-column:1 / -1}
+    .wlrow{flex-wrap:wrap}
+    .wl-side{flex-direction:row;align-items:center;width:100%;justify-content:flex-end}
+  }
+  @media (max-width:560px){
+    .wl-form{grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+    .wl-form #wlTitle,.wl-form #wlDetail{grid-column:1 / -1}
+    .wl-form button[type=submit]{grid-column:1 / -1}
+    .wl-list{padding:0 8px 10px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001s !important;transition-duration:.001s !important}
   }
@@ -592,6 +665,7 @@
       <nav class="tabs" id="tabs" role="tablist" aria-label="비서실 보기">
         <button class="tab on" type="button" role="tab" aria-selected="true" data-panel="office">🏢 오피스</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-panel="duties">📋 업무분장 <span class="n" id="tabDutyCount">–</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-panel="worklogs">📝 업무 일지 <span class="n" id="tabWorklogCount">–</span></button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-panel="earnings">💰 수익 <span class="n" id="tabMoneyBadge">–</span></button>
       </nav>
 
@@ -965,6 +1039,57 @@
         </div>
       </div>
 
+      <div class="panel" id="panel-worklogs" data-panel="worklogs" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>업무 일지 <span style="font-weight:600;color:var(--ink3);font-size:12px">업무 수행 내역</span></h2>
+            <span class="hint">피클들이 실제로 처리한 일을 여기서 바로 확인해요</span>
+          </div>
+          <div class="money-top" id="wlTiles"></div>
+          <div class="sub-head"><span>담당자</span><span class="hint">눌러서 걸러 보기</span></div>
+          <div class="agent-split" id="wlAgents"></div>
+          <div class="wl-bar">
+            <select id="wlStatus" aria-label="상태 필터">
+              <option value="all">상태 전체</option>
+              <option value="완료">완료</option>
+              <option value="진행중">진행중</option>
+              <option value="대기">대기</option>
+            </select>
+            <select id="wlSort" aria-label="정렬">
+              <option value="new">최신순</option>
+              <option value="old">오래된순</option>
+            </select>
+            <input type="search" id="wlSearch" placeholder="제목·내용·카테고리 검색" aria-label="업무 일지 검색" />
+          </div>
+          <div class="wl-list" id="wlList" aria-live="polite"></div>
+          <form class="wl-form" id="wlForm">
+            <select id="wlAgent" aria-label="담당 피클">
+              <option value="jiyeongsol2">지영솔2</option>
+              <option value="ainoye">Ai노예</option>
+              <option value="vooy">vooy</option>
+              <option value="hansol">한솔</option>
+            </select>
+            <select id="wlCategory" aria-label="카테고리">
+              <option value="설문·퀴즈">설문·퀴즈</option>
+              <option value="체험단">체험단</option>
+              <option value="출석체크">출석체크</option>
+              <option value="블로그">블로그</option>
+              <option value="쓰레드">쓰레드</option>
+              <option value="시스템">시스템</option>
+              <option value="기타">기타</option>
+            </select>
+            <input type="text" id="wlTitle" placeholder="업무 제목 (예: 링블 체험단 8건 신청)" aria-label="업무 제목" />
+            <select id="wlNewStatus" aria-label="상태">
+              <option value="완료">완료</option>
+              <option value="진행중">진행중</option>
+              <option value="대기">대기</option>
+            </select>
+            <button class="mini-btn primary" type="submit">추가</button>
+            <input type="text" id="wlDetail" placeholder="상세 내역 (건수·발표일·링크 등)" aria-label="상세 내역" />
+          </form>
+        </div>
+      </div>
+
       <div class="panel" id="panel-earnings" data-panel="earnings" hidden>
         <div class="card">
           <div class="card-head">
@@ -1183,7 +1308,7 @@ function toast(msg){
 }
 
 /* ── 상태 저장소 ────────────────────────────────────── */
-const state = { agents:{}, messages:{}, duties:{}, earnings:{}, connected:false, dutyEdit:null };
+const state = { agents:{}, messages:{}, duties:{}, earnings:{}, worklogs:{}, connected:false, dutyEdit:null };
 
 function agentOf(id){
   const base = { name:PEOPLE[id].name, role:PEOPLE[id].role, room:'work', status:'대기 중', report:'', task:'', updatedAt:0 };
@@ -1400,6 +1525,15 @@ async function initFirebase(){
   }, err => {
     const ul = document.getElementById('dutyList-ainoye');
     if (ul) ul.replaceChildren(el('li', 'duty-empty', '업무분장을 읽을 수 없어요: ' + err.message));
+  });
+
+  // 업무 일지
+  dbMod.onValue(dbMod.ref(db, `${ROOT}/worklogs`), snap => {
+    state.worklogs = snap.val() || {};
+    renderWorklogs();
+  }, err => {
+    const box = document.getElementById('wlList');
+    if (box) box.replaceChildren(el('div', 'empty-mini', '업무 일지를 읽을 수 없어요: ' + err.message));
   });
 
   // 수익 기록
@@ -1735,6 +1869,173 @@ async function removeEarning(e){
   }
 }
 
+/* ── 업무 일지 ───────────────────────────────────── */
+let wlFilter = 'all';
+const WL_AGENTS = ['jiyeongsol2','ainoye','vooy','hansol'];
+const WL_STATUS_CLS = { '완료':'done', '진행중':'doing', '대기':'wait' };
+
+function worklogList(){
+  return Object.entries(state.worklogs || {})
+    .map(([key, v]) => Object.assign({ key }, v))
+    .filter(w => w && (w.title || w.detail))
+    .map(w => Object.assign(w, { ts: Number(w.ts) || Number(w.createdAt) || 0 }))
+    .sort((a, b) => b.ts - a.ts);
+}
+
+function wlTime(ts){
+  if (!ts) return '';
+  const d = new Date(ts);
+  return `${pad2(d.getMonth()+1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+function renderWlAgents(list){
+  const box = document.getElementById('wlAgents');
+  if (!box) return;
+  const defs = [{ id:'all', label:'전체', color:'#8b6df0' }]
+    .concat(WL_AGENTS.map(id => ({ id, label: AGENT_LABEL[id] || id, color: AGENT_COLOR[id] || '#98a0bb' })));
+  box.replaceChildren(...defs.map(d => {
+    const arr = d.id === 'all' ? list : list.filter(w => (w.agentId || '') === d.id);
+    const done = arr.filter(w => (w.status || '완료') === '완료').length;
+    const b = el('button', 'sp-chip' + (wlFilter === d.id ? ' on' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', wlFilter === d.id ? 'true' : 'false');
+    const dot = el('i', 'd');
+    dot.style.background = d.color;
+    b.append(dot, el('b', null, d.label), el('span', null, `${arr.length}건 · 완료 ${done}`));
+    b.addEventListener('click', () => { wlFilter = d.id; renderWorklogs(); });
+    return b;
+  }));
+}
+
+function wlRow(w){
+  const row = el('div', 'wlrow');
+  const main = el('div', 'wl-main');
+  const head = el('div', 'wl-head');
+
+  const who = el('span', 'wl-who', AGENT_LABEL[w.agentId] || w.agentName || '기타');
+  who.setAttribute('style', AGENT_CHIP[w.agentId] || AGENT_CHIP.hansol);
+  const st = w.status || '완료';
+  head.append(
+    who,
+    el('span', 'wl-cat', w.category || '기타'),
+    el('span', 'wl-status ' + (WL_STATUS_CLS[st] || 'done'), st)
+  );
+
+  main.append(head, el('div', 'wl-title', w.title || '(제목 없음)'));
+  if (w.detail) main.append(el('div', 'wl-detail', w.detail));
+
+  const side = el('div', 'wl-side');
+  side.append(el('span', 'wl-time', wlTime(w.ts)));
+
+  const act = el('div', 'wl-act');
+  if (st !== '완료'){
+    const doneBtn = el('button', 'wl-done-btn', '완료 표시');
+    doneBtn.type = 'button';
+    doneBtn.title = '완료로 바꾸기';
+    doneBtn.setAttribute('aria-label', `${w.title || '업무'} 완료로 표시`);
+    doneBtn.addEventListener('click', () => setWorklogStatus(w, '완료'));
+    act.append(doneBtn);
+  }
+  const delBtn = el('button', 'icon-btn del', '✕');
+  delBtn.type = 'button';
+  delBtn.title = '삭제';
+  delBtn.setAttribute('aria-label', `${w.title || '업무'} 삭제`);
+  delBtn.addEventListener('click', () => removeWorklog(w));
+  act.append(delBtn);
+  side.append(act);
+
+  row.append(main, side);
+  return row;
+}
+
+function renderWorklogs(){
+  const list = worklogList();
+  const today = ymd(new Date());
+  const doneToday = list.filter(w => (w.status || '완료') === '완료' && wlDayKey(w.ts) === today).length;
+  const doing = list.filter(w => w.status === '진행중').length;
+  const waiting = list.filter(w => w.status === '대기').length;
+
+  const tiles = document.getElementById('wlTiles');
+  if (tiles){
+    tiles.replaceChildren(
+      moneyTile('오늘 완료', doneToday + '건', dateLabel(today), true),
+      moneyTile('진행 중', doing + '건', '처리 중인 업무'),
+      moneyTile('대기', waiting + '건', '아직 시작 전'),
+      moneyTile('전체', list.length + '건', '기록된 업무 일지')
+    );
+  }
+
+  renderWlAgents(list);
+
+  const stSel = document.getElementById('wlStatus');
+  const sortSel = document.getElementById('wlSort');
+  const searchEl = document.getElementById('wlSearch');
+  const st = stSel ? stSel.value : 'all';
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+  let shown = list.filter(w => (wlFilter === 'all' || (w.agentId || '') === wlFilter));
+  if (st !== 'all') shown = shown.filter(w => (w.status || '완료') === st);
+  if (q) shown = shown.filter(w =>
+    [w.title, w.detail, w.category, AGENT_LABEL[w.agentId], w.agentName]
+      .filter(Boolean).join(' ').toLowerCase().includes(q));
+  if (sortSel && sortSel.value === 'old') shown = shown.slice().sort((a, b) => a.ts - b.ts);
+
+  const box = document.getElementById('wlList');
+  if (box){
+    box.replaceChildren();
+    if (!shown.length){
+      box.append(el('div', 'empty-mini', list.length
+        ? '조건에 맞는 업무 일지가 없어요.'
+        : '아직 기록된 업무 일지가 없어요.\n아래 입력창에서 첫 기록을 남겨 보세요.'));
+    } else {
+      const groups = [];
+      shown.forEach(w => {
+        const day = wlDayKey(w.ts);
+        let g = groups[groups.length - 1];
+        if (!g || g.day !== day){ g = { day, items: [] }; groups.push(g); }
+        g.items.push(w);
+      });
+      groups.forEach(g => {
+        const grp = el('div', 'daygroup');
+        const head = el('div', 'daygroup-head');
+        if (g.day === today) head.append(el('span', 'today-chip', '오늘'));
+        const doneN = g.items.filter(w => (w.status || '완료') === '완료').length;
+        head.append(
+          el('span', 'd', dateLabel(g.day)),
+          el('span', 'sum', `${doneN}/${g.items.length}건 완료`)
+        );
+        grp.append(head);
+        g.items.forEach(w => grp.append(wlRow(w)));
+        box.append(grp);
+      });
+    }
+  }
+  renderGlance();
+}
+
+async function setWorklogStatus(w, status){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  try {
+    await fb.update(fb.ref(db, `${ROOT}/worklogs/${w.key}`), {
+      status, completedAt: status === '완료' ? Date.now() : null, updatedAt: Date.now()
+    });
+    toast(`"${w.title || '업무'}" → ${status}`);
+  } catch(e){
+    toast('상태를 바꾸지 못했어요: ' + e.message);
+  }
+}
+
+async function removeWorklog(w){
+  if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+  if (!confirm(`"${w.title || '업무'}" 일지 항목을 삭제할까요?`)) return;
+  try {
+    await fb.remove(fb.ref(db, `${ROOT}/worklogs/${w.key}`));
+    toast('삭제했어요');
+  } catch(e){
+    toast('삭제하지 못했어요: ' + e.message);
+  }
+}
+
 /* ── 요약 스트립 · 탭 배지 ─────────────────────────── */
 function renderGlance(){
   const today = ymd(new Date());
@@ -1750,10 +2051,12 @@ function renderGlance(){
   if (td) td.textContent = Object.keys(DUTY_META).reduce((s, k) => s + dutyItems(k).length, 0);
   const tm = document.getElementById('tabMoneyBadge');
   if (tm) tm.textContent = wonN(tSum) + '원';
+  const tw = document.getElementById('tabWorklogCount');
+  if (tw) tw.textContent = worklogList().filter(w => (w.status || '완료') === '완료' && wlDayKey(w.ts) === today).length + '건';
 }
 
 /* ── 탭 ──────────────────────────────────────────── */
-const PANELS = ['office', 'duties', 'earnings'];
+const PANELS = ['office', 'duties', 'worklogs', 'earnings'];
 let activePanel = 'office';
 function showPanel(name, opts){
   if (!PANELS.includes(name)) name = 'office';
@@ -1825,6 +2128,50 @@ if (moneyForm){
       mAmount.value = '';
       mSource.value = '';
       toast(`${dateLabel(date)} +${wonN(amount)}원 기록했어요`);
+    } catch(err){
+      toast('기록하지 못했어요: ' + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+const wlForm = document.getElementById('wlForm');
+if (wlForm){
+  const wlStatusSel = document.getElementById('wlStatus');
+  const wlSortSel = document.getElementById('wlSort');
+  const wlSearch = document.getElementById('wlSearch');
+  [wlStatusSel, wlSortSel].forEach(s => s && s.addEventListener('change', renderWorklogs));
+  wlSearch && wlSearch.addEventListener('input', renderWorklogs);
+
+  wlForm.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const agentId = document.getElementById('wlAgent').value;
+    const category = document.getElementById('wlCategory').value;
+    const title = document.getElementById('wlTitle').value.trim();
+    const detail = document.getElementById('wlDetail').value.trim();
+    const status = document.getElementById('wlNewStatus').value;
+    if (!title) { document.getElementById('wlTitle').focus(); return; }
+    if (!db) { toast('아직 DB에 연결되지 않았어요'); return; }
+    const btn = wlForm.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      const now = Date.now();
+      await fb.push(fb.ref(db, `${ROOT}/worklogs`), {
+        agentId,
+        agentName: AGENT_LABEL[agentId] || agentId,
+        category,
+        title,
+        detail,
+        status,
+        ts: now,
+        completedAt: status === '완료' ? now : null,
+        createdAt: now,
+        createdBy: 'hansol'
+      });
+      document.getElementById('wlTitle').value = '';
+      document.getElementById('wlDetail').value = '';
+      toast('업무 일지에 기록했어요');
     } catch(err){
       toast('기록하지 못했어요: ' + err.message);
     } finally {
@@ -2072,6 +2419,7 @@ renderAll();
 renderMessages();
 initTabs();
 renderDuties();
+renderWorklogs();
 renderEarnings();
 
 initFirebase().catch(err => {
