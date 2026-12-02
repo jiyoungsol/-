@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>피클 합동 비서실</title>
-<meta name="description" content="한솔 님의 피클 세 명(Ai노예·지영솔2·vooy)이 함께 쓰는 2D 오피스 합동 비서실" />
+<meta name="description" content="한솔 님의 피클 네 명(Ai노예·지영솔2·vooy·부이2)이 함께 쓰는 2D 오피스 합동 비서실" />
 <meta name="theme-color" content="#f4f1fb" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E" />
 <style>
@@ -181,6 +181,7 @@
   .tag.lilac{color:#503bb0;background:#f1ecff;border-color:#ded3ff}
   .tag.mint{color:#1f7a63;background:#eafaf5;border-color:#c6f0e3}
   .tag.rose{color:#a8395c;background:#fdeef3;border-color:#f8d7e2}
+  .tag.sky{color:#1f6fa8;background:#eef8ff;border-color:#cfe6f8}
   .avatar.focus .char{filter:drop-shadow(0 0 10px rgba(139,109,240,.55))}
 
   /* ── agent status cards ───────────────────── */
@@ -319,6 +320,7 @@
   .mention[data-id="ainoye"]{color:#5f43c9;border-color:#e2d8fd;background:#f8f4ff}
   .mention[data-id="jiyeongsol2"]{color:#1f7a63;border-color:#c9f0e4;background:#f3fcf9}
   .mention[data-id="vooy"]{color:#a8395c;border-color:#f8d7e2;background:#fdf2f6}
+  .mention[data-id="vooy2"]{color:#1f6fa8;border-color:#cfe6f8;background:#f2f9ff}
   .mention[data-id="all"]{color:#8a6b3f;border-color:#f0e0c4;background:#fffbf2}
   .composer-row{display:flex;align-items:flex-end;gap:7px}
   .who-select{
@@ -378,7 +380,7 @@
   .glance-arrow{margin-left:auto;color:var(--ink3);font-size:17px;font-weight:700;flex:0 0 auto}
 
   /* ── duties ───────────────────────────────── */
-  .duties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 12px 14px;align-items:start}
+  .duties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px 14px;align-items:start}
   .duty-card{
     border:1px solid var(--line);border-radius:18px;overflow:hidden;
     background:linear-gradient(180deg,#fff,#fdfcff);display:flex;flex-direction:column;min-width:0;
@@ -649,7 +651,7 @@
       <div class="brand-mark" aria-hidden="true">🏢</div>
       <div>
         <h1>피클 합동 비서실</h1>
-        <p>Ai노예 · 지영솔2 · vooy — 한솔 님의 2D 오피스</p>
+        <p>Ai노예 · 지영솔2 · vooy · 부이2 — 한솔 님의 2D 오피스</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -747,65 +749,84 @@
                 <circle cx="86" cy="10" r="6" fill="#cfe8d8"/>
               </g>
 
-              <!-- 메인 데스크 1 -->
+              <!-- 메인 데스크 1 — Ai노예 -->
               <g filter="url(#soft)">
-                <rect x="70" y="330" width="182" height="82" rx="15" fill="#fff" stroke="#e6ddf8" stroke-width="3"/>
-                <rect x="86" y="342" width="70" height="46" rx="7" fill="#3b3357"/>
-                <rect x="92" y="348" width="58" height="34" rx="4" fill="#b7a3fa" opacity=".95"/>
-                <rect x="166" y="376" width="56" height="13" rx="5" fill="#f3eefc" stroke="#e4daf8"/>
-                <circle cx="236" cy="352" r="8.5" fill="#fff" stroke="#e6ddf8" stroke-width="3"/>
+                <rect x="38" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#e6ddf8" stroke-width="3"/>
+                <rect x="52" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="56" y="332" width="48" height="30" rx="3" fill="#b7a3fa" opacity=".95"/>
+                <rect x="114" y="354" width="36" height="11" rx="4" fill="#f3eefc" stroke="#e4daf8"/>
+                <circle cx="146" cy="336" r="7" fill="#fff" stroke="#e6ddf8" stroke-width="2.6"/>
               </g>
               <g>
-                <rect x="136" y="298" width="50" height="24" rx="10" fill="#c3b3f6"/>
-                <rect x="140" y="318" width="42" height="10" rx="5" fill="#b09cf1"/>
+                <rect x="75" y="288" width="50" height="24" rx="10" fill="#c3b3f6"/>
+                <rect x="79" y="308" width="42" height="8" rx="4" fill="#b09cf1"/>
               </g>
 
               <!-- 이름표 — Ai노예 -->
               <g>
-                <rect x="121" y="390" width="80" height="17" rx="7" fill="#f6f1ff" stroke="#e4daf8" stroke-width="1.6"/>
-                <text x="161" y="402.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6a4fc0">Ai노예</text>
+                <rect x="60" y="370" width="80" height="17" rx="7" fill="#f6f1ff" stroke="#e4daf8" stroke-width="1.6"/>
+                <text x="100" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6a4fc0">Ai노예</text>
               </g>
 
-              <!-- 메인 데스크 2 -->
+              <!-- 메인 데스크 2 — 지영솔2 -->
               <g filter="url(#soft)">
-                <rect x="300" y="330" width="182" height="82" rx="15" fill="#fff" stroke="#d9efe9" stroke-width="3"/>
-                <rect x="316" y="342" width="70" height="46" rx="7" fill="#3b3357"/>
-                <rect x="322" y="348" width="58" height="34" rx="4" fill="#7fdcc6" opacity=".95"/>
-                <rect x="396" y="376" width="56" height="13" rx="5" fill="#eefaf6" stroke="#cdeee4"/>
-                <circle cx="466" cy="352" r="8.5" fill="#fff" stroke="#d9efe9" stroke-width="3"/>
+                <rect x="174" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#d9efe9" stroke-width="3"/>
+                <rect x="188" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="192" y="332" width="48" height="30" rx="3" fill="#7fdcc6" opacity=".95"/>
+                <rect x="250" y="354" width="36" height="11" rx="4" fill="#eefaf6" stroke="#cdeee4"/>
+                <circle cx="282" cy="336" r="7" fill="#fff" stroke="#d9efe9" stroke-width="2.6"/>
               </g>
               <g>
-                <rect x="366" y="298" width="50" height="24" rx="10" fill="#8fe6d2"/>
-                <rect x="370" y="318" width="42" height="10" rx="5" fill="#74d9c1"/>
+                <rect x="211" y="288" width="50" height="24" rx="10" fill="#8fe6d2"/>
+                <rect x="215" y="308" width="42" height="8" rx="4" fill="#74d9c1"/>
               </g>
 
               <!-- 이름표 — 지영솔2 -->
               <g>
-                <rect x="351" y="390" width="80" height="17" rx="7" fill="#effaf7" stroke="#cdeee4" stroke-width="1.6"/>
-                <text x="391" y="402.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f7a63">지영솔2</text>
+                <rect x="196" y="370" width="80" height="17" rx="7" fill="#effaf7" stroke="#cdeee4" stroke-width="1.6"/>
+                <text x="236" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f7a63">지영솔2</text>
               </g>
 
-              <!-- 메인 데스크 3 -->
+              <!-- 메인 데스크 3 — vooy -->
               <g filter="url(#soft)">
-                <rect x="380" y="214" width="182" height="82" rx="15" fill="#fff" stroke="#f7dbe7" stroke-width="3"/>
-                <rect x="396" y="226" width="70" height="46" rx="7" fill="#3b3357"/>
-                <rect x="402" y="232" width="58" height="34" rx="4" fill="#f4a8c2" opacity=".95"/>
-                <rect x="476" y="260" width="56" height="13" rx="5" fill="#fdf0f5" stroke="#f7dbe7"/>
-                <circle cx="546" cy="236" r="8.5" fill="#fff" stroke="#f7dbe7" stroke-width="3"/>
+                <rect x="310" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#f7dbe7" stroke-width="3"/>
+                <rect x="324" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="328" y="332" width="48" height="30" rx="3" fill="#f4a8c2" opacity=".95"/>
+                <rect x="386" y="354" width="36" height="11" rx="4" fill="#fdf0f5" stroke="#f7dbe7"/>
+                <circle cx="418" cy="336" r="7" fill="#fff" stroke="#f7dbe7" stroke-width="2.6"/>
               </g>
               <g>
-                <rect x="446" y="182" width="50" height="24" rx="10" fill="#f7bcd2"/>
-                <rect x="450" y="202" width="42" height="10" rx="5" fill="#f2a8c2"/>
+                <rect x="347" y="288" width="50" height="24" rx="10" fill="#f7bcd2"/>
+                <rect x="351" y="308" width="42" height="8" rx="4" fill="#f2a8c2"/>
               </g>
 
               <!-- 이름표 — vooy -->
               <g>
-                <rect x="431" y="274" width="80" height="17" rx="7" fill="#fdf0f5" stroke="#f7dbe7" stroke-width="1.6"/>
-                <text x="471" y="286.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a8395c">vooy</text>
+                <rect x="332" y="370" width="80" height="17" rx="7" fill="#fdf0f5" stroke="#f7dbe7" stroke-width="1.6"/>
+                <text x="372" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a8395c">vooy</text>
+              </g>
+
+              <!-- 메인 데스크 4 — 부이2 -->
+              <g filter="url(#soft)">
+                <rect x="446" y="318" width="124" height="72" rx="13" fill="#fff" stroke="#cfe6f8" stroke-width="3"/>
+                <rect x="460" y="328" width="56" height="38" rx="6" fill="#3b3357"/>
+                <rect x="464" y="332" width="48" height="30" rx="3" fill="#8ec9f2" opacity=".95"/>
+                <rect x="522" y="354" width="36" height="11" rx="4" fill="#eef8ff" stroke="#cfe6f8"/>
+                <circle cx="554" cy="336" r="7" fill="#fff" stroke="#cfe6f8" stroke-width="2.6"/>
+              </g>
+              <g>
+                <rect x="483" y="288" width="50" height="24" rx="10" fill="#a9d9f5"/>
+                <rect x="487" y="308" width="42" height="8" rx="4" fill="#8ecbf0"/>
+              </g>
+
+              <!-- 이름표 — 부이2 -->
+              <g>
+                <rect x="468" y="370" width="80" height="17" rx="7" fill="#eef8ff" stroke="#cfe6f8" stroke-width="1.6"/>
+                <text x="508" y="382.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f6fa8">부이2</text>
               </g>
 
               <!-- 책장 -->
-              <g transform="translate(0,82)" filter="url(#soft)">
+              <g transform="translate(0,-104)" filter="url(#soft)">
                 <rect x="500" y="240" width="58" height="88" rx="9" fill="#f6ecd9" stroke="#e7d5b7" stroke-width="2"/>
                 <rect x="506" y="248" width="46" height="8" rx="3" fill="#e0cbaa"/>
                 <rect x="506" y="268" width="46" height="8" rx="3" fill="#e0cbaa"/>
@@ -819,7 +840,7 @@
               </g>
 
               <!-- 화분 -->
-              <g transform="translate(516,150)">
+              <g transform="translate(540,232)">
                 <path d="M0 26h30l-4 20H4z" fill="#e8b98c"/>
                 <rect x="-3" y="22" width="36" height="8" rx="4" fill="#ddab7c"/>
                 <path d="M15 22C15 10 6 8 2 2c10-2 13 6 13 12 0-8 4-14 13-13-3 7-9 9-13 21z" fill="#7ec9a3"/>
@@ -879,7 +900,8 @@
               <!-- 의자 -->
               <g>
                 <rect x="762" y="116" width="60" height="22" rx="10" fill="#c5dcf6"/>
-                <rect x="762" y="246" width="60" height="22" rx="10" fill="#c5dcf6"/>
+                <rect x="712" y="248" width="56" height="20" rx="9" fill="#c5dcf6"/>
+                <rect x="816" y="248" width="56" height="20" rx="9" fill="#c5dcf6"/>
                 <rect x="664" y="182" width="22" height="26" rx="10" fill="#c5dcf6"/>
                 <rect x="898" y="182" width="22" height="26" rx="10" fill="#c5dcf6"/>
               </g>
@@ -929,12 +951,14 @@
               </g>
 
               <!-- 바닥 쿠션 -->
-              <ellipse cx="700" cy="556" rx="34" ry="14" fill="#dfe0f7" stroke="#cdcff0" stroke-width="2"/>
-              <ellipse cx="700" cy="550" rx="30" ry="11" fill="#ececff"/>
-              <ellipse cx="786" cy="556" rx="34" ry="14" fill="#fde2ec" stroke="#f5cadb" stroke-width="2"/>
-              <ellipse cx="786" cy="550" rx="30" ry="11" fill="#fdf0f5"/>
-              <ellipse cx="872" cy="556" rx="34" ry="14" fill="#d9f1e6" stroke="#c3e7d8" stroke-width="2"/>
-              <ellipse cx="872" cy="550" rx="30" ry="11" fill="#ecfbf4"/>
+              <ellipse cx="676" cy="556" rx="34" ry="14" fill="#dfe0f7" stroke="#cdcff0" stroke-width="2"/>
+              <ellipse cx="676" cy="550" rx="30" ry="11" fill="#ececff"/>
+              <ellipse cx="758" cy="556" rx="34" ry="14" fill="#fde2ec" stroke="#f5cadb" stroke-width="2"/>
+              <ellipse cx="758" cy="550" rx="30" ry="11" fill="#fdf0f5"/>
+              <ellipse cx="840" cy="556" rx="34" ry="14" fill="#d9f1e6" stroke="#c3e7d8" stroke-width="2"/>
+              <ellipse cx="840" cy="550" rx="30" ry="11" fill="#ecfbf4"/>
+              <ellipse cx="922" cy="556" rx="32" ry="13" fill="#d8ecfa" stroke="#c2dff3" stroke-width="2"/>
+              <ellipse cx="922" cy="550" rx="28" ry="10" fill="#eef8ff"/>
 
               <!-- 스탠드 -->
               <g transform="translate(636,470)">
@@ -944,7 +968,7 @@
               </g>
 
               <!-- 화분 -->
-              <g transform="translate(918,566)">
+              <g transform="translate(920,336)">
                 <path d="M0 26h32l-5 22H5z" fill="#e8b98c"/>
                 <rect x="-3" y="22" width="38" height="8" rx="4" fill="#ddab7c"/>
                 <path d="M16 22C16 10 7 8 2 2c11-2 14 6 14 13 0-8 5-15 14-13-3 7-10 9-14 20z" fill="#7ec9a3"/>
@@ -1035,6 +1059,23 @@
                 </div>
               </form>
             </article>
+            <article class="duty-card" data-agent="vooy2">
+              <div class="duty-head">
+                <span class="duty-dot" style="background:#5aa9e6" aria-hidden="true"></span>
+                <span class="duty-name">부이2</span>
+                <span class="duty-role">역할 배정 전</span>
+                <span class="duty-count" id="dutyCount-vooy2">–</span>
+              </div>
+              <ul class="duty-list" id="dutyList-vooy2"></ul>
+              <form class="duty-form" data-agent="vooy2">
+                <input type="text" name="title" placeholder="새 업무 (부이2에게 맡길 일)" aria-label="부이2 새 업무" />
+                <div class="row">
+                  <input type="text" name="when" placeholder="시간" aria-label="시간" />
+                  <input type="text" name="memo" placeholder="메모" aria-label="메모" />
+                  <button class="mini-btn primary" type="submit">추가</button>
+                </div>
+              </form>
+            </article>
           </div>
         </div>
       </div>
@@ -1067,6 +1108,7 @@
               <option value="jiyeongsol2">지영솔2</option>
               <option value="ainoye">Ai노예</option>
               <option value="vooy">vooy</option>
+              <option value="vooy2">부이2</option>
               <option value="hansol">한솔</option>
             </select>
             <select id="wlCategory" aria-label="카테고리">
@@ -1111,6 +1153,7 @@
               <option value="ainoye">Ai노예</option>
               <option value="jiyeongsol2">지영솔2</option>
               <option value="vooy">vooy</option>
+              <option value="vooy2">부이2</option>
               <option value="both">공동</option>
             </select>
             <button class="mini-btn primary" type="submit">추가</button>
@@ -1130,6 +1173,7 @@
           <button class="mention" type="button" data-id="ainoye" data-mention="@Ai노예">@Ai노예</button>
           <button class="mention" type="button" data-id="jiyeongsol2" data-mention="@지영솔2">@지영솔2</button>
           <button class="mention" type="button" data-id="vooy" data-mention="@vooy">@vooy</button>
+          <button class="mention" type="button" data-id="vooy2" data-mention="@부이2">@부이2</button>
           <button class="mention" type="button" data-id="all" data-mention="@전체">@전체</button>
         </div>
         <div class="composer-row">
@@ -1138,6 +1182,7 @@
             <option value="ainoye">Ai노예</option>
             <option value="jiyeongsol2">지영솔2</option>
             <option value="vooy">vooy</option>
+            <option value="vooy2">부이2</option>
           </select>
           <textarea id="msgInput" rows="1" placeholder="메시지를 입력하세요 (Enter 전송 · Shift+Enter 줄바꿈)" aria-label="메시지 입력"></textarea>
           <button class="send-btn" id="sendBtn" type="button" aria-label="보내기">➤</button>
@@ -1158,7 +1203,7 @@
     <div class="kv"><span class="k">DB 주소</span><span class="v" id="vDb"></span><button class="copy" data-copy="vDb" type="button">복사</button></div>
     <div class="kv"><span class="k">방 ID</span><span class="v" id="vRoom"></span><button class="copy" data-copy="vRoom" type="button">복사</button></div>
     <p class="dlg-note">
-      다른 피클(예: 지영솔2·vooy)은 위 DB 주소에 REST로 바로 읽고 쓸 수 있어요.<br>
+      다른 피클(예: 지영솔2·vooy·부이2)은 위 DB 주소에 REST로 바로 읽고 쓸 수 있어요.<br>
       상태 변경: <code>PATCH /rooms/…/agents/jiyeongsol2.json</code> 에 <code>{"room":"meeting","status":"회의 중"}</code><br>
       메시지: <code>POST /rooms/…/messages.json</code> 에 <code>{"authorId":"jiyeongsol2","author":"지영솔2","text":"…","target":"hansol","ts":…}</code><br>
       <b>방 ID를 아는 사람은 누구나 읽고 쓸 수 있으니</b>, 민감한 내용은 올리지 마세요.
@@ -1191,24 +1236,36 @@ const PEOPLE = {
   hansol:       { name:'한솔',    role:'대표', color:'#39476b', tagCls:'leader', kind:'hansol' },
   ainoye:       { name:'Ai노예',  role:'피클', color:'#8b6df0', tagCls:'lilac',  kind:'ainoye' },
   jiyeongsol2:  { name:'지영솔2', role:'피클', color:'#3ec9ab', tagCls:'mint',   kind:'jiyeongsol2' },
-  vooy:         { name:'vooy',   role:'피클', color:'#e8849f', tagCls:'rose',   kind:'vooy' }
+  vooy:         { name:'vooy',   role:'피클', color:'#e8849f', tagCls:'rose',   kind:'vooy' },
+  vooy2:        { name:'부이2',  role:'피클', color:'#5aa9e6', tagCls:'sky',    kind:'vooy2' }
 };
-const ORDER = ['hansol','ainoye','jiyeongsol2','vooy'];
+const ORDER = ['hansol','ainoye','jiyeongsol2','vooy','vooy2'];
 
 const ZONES = { work:'작업실', meeting:'회의실', lounge:'라운지' };
 const STATUSES = ['대기 중','작업 중','회의 중','휴식 중','자리 비움'];
 
 /* 맵 안 위치(%): [x, y] — 캐릭터 발끝 기준 */
 const POS = {
-  work:    { hansol:[19.6,21.2], ainoye:[16.1,50.0],  jiyeongsol2:[39.1,50.0],  vooy:[47.1,32.4] },
-  meeting: { hansol:[79.2,19.7], ainoye:[68.6,30.3],  jiyeongsol2:[89.8,30.3],  vooy:[79.2,40.0] },
-  lounge:  { hansol:[73.3,53.9], ainoye:[86.6,81.8],  jiyeongsol2:[70,81.8],    vooy:[78.6,81.8] }
+  work:    { hansol:[19.6,21.2], ainoye:[10.0,48.2],  jiyeongsol2:[23.6,48.2],  vooy:[37.2,48.2],  vooy2:[50.8,48.2] },
+  meeting: { hansol:[79.2,19.7], ainoye:[68.6,30.3],  jiyeongsol2:[89.8,30.3],  vooy:[74.0,40.6],  vooy2:[84.4,40.6] },
+  lounge:  { hansol:[73.3,53.9], ainoye:[84.0,81.8],  jiyeongsol2:[67.6,81.8],  vooy:[75.8,81.8],  vooy2:[92.2,81.8] }
 };
 /* 아바타 안 겹치게 소폭 흔들기 */
-const NUDGE = { hansol:[0,0], ainoye:[-2,0], jiyeongsol2:[2,0], vooy:[0,0] };
+const NUDGE = { hansol:[0,0], ainoye:[-2,0], jiyeongsol2:[2,0], vooy:[0,0], vooy2:[0,0] };
 
 const STATUS_CLASS = {
   '대기 중':'wait', '작업 중':'work', '회의 중':'meet', '휴식 중':'rest', '자리 비움':'away'
+};
+/* 다른 피클이 영문·약어 상태를 써도 화면에는 한국어로 보이게 */
+const STATUS_ALIAS = {
+  idle:'대기 중', wait:'대기 중', waiting:'대기 중', working:'작업 중', work:'작업 중',
+  meeting:'회의 중', meet:'회의 중', rest:'휴식 중', break:'휴식 중', away:'자리 비움', offline:'자리 비움'
+};
+const displayStatus = s => {
+  const raw = String(s == null ? '' : s).trim();
+  if (!raw) return '';
+  if (STATUS_CLASS[raw]) return raw;
+  return STATUS_ALIAS[raw.toLowerCase()] || raw;
 };
 const statusClass = s => 's-' + (STATUS_CLASS[s] || 'wait');
 
@@ -1279,6 +1336,24 @@ const AVATAR_SVG = {
     <path d="M29.4 30q2.6 2.2 5.2 0" stroke="#b8536f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     <circle cx="20.8" cy="27.8" r="2.6" fill="#fff" opacity=".5"/>
     <circle cx="43.2" cy="27.8" r="2.6" fill="#fff" opacity=".5"/>
+  </svg>`,
+
+  vooy2: `<svg class="char" viewBox="0 0 64 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="32" cy="73" rx="17" ry="4.4" fill="#1f4a7a" opacity=".13"/>
+    <path d="M32 34.5c11.6 0 19.6 8.2 19.6 19.2 0 10.3-8.4 17.3-19.6 17.3S12.4 64 12.4 53.7c0-11 8-19.2 19.6-19.2z" fill="#8ec9f2"/>
+    <ellipse cx="11.6" cy="52" rx="4.4" ry="7" fill="#aedffb" transform="rotate(-20 11.6 52)"/>
+    <ellipse cx="52.4" cy="52" rx="4.4" ry="7" fill="#aedffb" transform="rotate(20 52.4 52)"/>
+    <circle cx="32" cy="55" r="8.6" fill="none" stroke="#4a9fd8" stroke-width="4"/>
+    <circle cx="32" cy="24" r="16" fill="#b9e1fb"/>
+    <path d="M16.6 28.6c-.4-9.4 6.2-16.2 15.4-16.2s15.8 6.8 15.4 16.2" fill="none" stroke="#74b9e6" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M45.4 9.8c-4.6-3.6-9.2-1.6-9.2 2.4s4.6 5.4 9.2 1.8z" fill="#ffd0e0"/>
+    <path d="M45.4 9.8c4.6-3.6 9.2-1.6 9.2 2.4s-4.6 5.4-9.2 1.8z" fill="#ffd0e0"/>
+    <circle cx="45.4" cy="11.8" r="2.3" fill="#f7a8c4"/>
+    <path d="M54.6 26.4l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5z" fill="#ffe08a" opacity=".95"/>
+    ${FACE_EYES(25.8,38.2,23.6,'#1f4868')}
+    <path d="M29.4 30q2.6 2.2 5.2 0" stroke="#3d86b8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="20.8" cy="27.8" r="2.6" fill="#ffb3c7" opacity=".55"/>
+    <circle cx="43.2" cy="27.8" r="2.6" fill="#ffb3c7" opacity=".55"/>
   </svg>`
 };
 
@@ -1368,7 +1443,7 @@ function placeAvatar(id, animate){
     node._walkT = setTimeout(() => node.classList.remove('walking'), 1000);
   }
 
-  const st = a.status || '대기 중';
+  const st = displayStatus(a.status) || '대기 중';
   bubble.textContent = st;
   bubble.className = 'bubble on ' + statusClass(st);
   node.title = `${a.name} · ${st} · ${ZONES[zone]}`;
@@ -1444,7 +1519,7 @@ function renderCards(){
   ORDER.forEach(id => {
     const a = agentOf(id);
     const n = cardNodes[id];
-    const st = a.status || '대기 중';
+    const st = displayStatus(a.status) || '대기 중';
     n.chip.textContent = st;
     n.chip.className = 'chip ' + statusClass(st);
     n.report.textContent = a.report?.trim() || (id === 'hansol' ? '대표석에서 보고를 기다리는 중' : '아직 보고가 없어요');
@@ -1563,13 +1638,15 @@ function renderAll(){
 const DUTY_META = {
   ainoye:      { name:'Ai노예',  role:'실무 총괄',    color:'#8b6df0' },
   jiyeongsol2: { name:'지영솔2', role:'설문·채널',   color:'#3ec9ab' },
-  vooy:        { name:'vooy',   role:'역할 배정 전', color:'#e8849f' }
+  vooy:        { name:'vooy',   role:'역할 배정 전', color:'#e8849f' },
+  vooy2:       { name:'부이2',  role:'역할 배정 전', color:'#5aa9e6' }
 };
-const AGENT_LABEL = { ainoye:'Ai노예', jiyeongsol2:'지영솔2', vooy:'vooy', both:'공동', hansol:'한솔' };
+const AGENT_LABEL = { ainoye:'Ai노예', jiyeongsol2:'지영솔2', vooy:'vooy', vooy2:'부이2', both:'공동', hansol:'한솔' };
 const AGENT_CHIP = {
   ainoye:     'background:#f4f0ff;color:#5f43c9;border-color:#e5dcfd',
   jiyeongsol2:'background:#eafaf5;color:#1f7a63;border-color:#c6f0e3',
   vooy:       'background:#fdf2f6;color:#a8395c;border-color:#f8d7e2',
+  vooy2:      'background:#eef8ff;color:#1f6fa8;border-color:#cfe6f8',
   both:       'background:#fffaf0;color:#9a6212;border-color:#f6dcae',
   hansol:     'background:#f4f6ff;color:#39476b;border-color:#dfe5f7'
 };
@@ -1738,8 +1815,8 @@ async function removeDuty(agentId, it){
 
 /* ── 수익 대시보드 ─────────────────────────────────── */
 let moneyFilter = 'all';
-const EARN_AGENTS = ['ainoye','jiyeongsol2','vooy','both'];
-const AGENT_COLOR = { ainoye:'#8b6df0', jiyeongsol2:'#3ec9ab', vooy:'#e8849f', both:'#f0a03a' };
+const EARN_AGENTS = ['ainoye','jiyeongsol2','vooy','vooy2','both'];
+const AGENT_COLOR = { ainoye:'#8b6df0', jiyeongsol2:'#3ec9ab', vooy:'#e8849f', vooy2:'#5aa9e6', both:'#f0a03a' };
 
 function earningsList(){
   return Object.entries(state.earnings || {})
@@ -1871,7 +1948,7 @@ async function removeEarning(e){
 
 /* ── 업무 일지 ───────────────────────────────────── */
 let wlFilter = 'all';
-const WL_AGENTS = ['jiyeongsol2','ainoye','vooy','hansol'];
+const WL_AGENTS = ['jiyeongsol2','ainoye','vooy','vooy2','hansol'];
 const WL_STATUS_CLS = { '완료':'done', '진행중':'doing', '대기':'wait' };
 
 function worklogList(){
@@ -2198,9 +2275,9 @@ async function applyStatus(id, room, status){
   }
 }
 
-const MENTION_TARGET = { 'ai노예':'ainoye', '지영솔2':'jiyeongsol2', 'vooy':'vooy', '전체':'all' };
+const MENTION_TARGET = { 'ai노예':'ainoye', '지영솔2':'jiyeongsol2', '부이2':'vooy2', 'vooy2':'vooy2', 'vooy':'vooy', '전체':'all' };
 function detectTarget(text){
-  const m = text.match(/^\s*@\s*(Ai노예|지영솔2|vooy|전체)/i);
+  const m = text.match(/^\s*@\s*(Ai노예|지영솔2|부이2|vooy2|vooy|전체)/i);
   return m ? (MENTION_TARGET[m[1].toLowerCase()] || null) : null;
 }
 
@@ -2259,7 +2336,7 @@ function scrollToBottom(force){
   requestAnimationFrame(() => { messagesEl.scrollTop = messagesEl.scrollHeight; });
 }
 
-const PIC_TEXT = { hansol:'한', ainoye:'ㅇ', jiyeongsol2:'지', vooy:'ㅂ' };
+const PIC_TEXT = { hansol:'한', ainoye:'ㅇ', jiyeongsol2:'지', vooy:'ㅂ', vooy2:'부' };
 function messageNode(m, prev){
   const id = m.authorId || 'hansol';
   const person = PEOPLE[id] || PEOPLE.hansol;
